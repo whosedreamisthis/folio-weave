@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
+  /* Core Surfaces */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111827;
+
+  /* Cards, Popovers & Elevated Surfaces */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+
+  /* Primary Brand Accent (Indigo / Electric Violet from "Stack", "Add note" button & Structure checkmarks) */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+
+  /* Secondary & Tinted Surfaces (Demo banner & soft lavender accents) */
+  --secondary: #f3f1ff;
+  --secondary-foreground: #3730a3;
+
+  /* Muted Text & Subtle Backgrounds */
+  --muted: #f5f5f7;
+  --muted-foreground: #6b7280;
+
+  /* Hover / Active Accent States */
+  --accent: #eef2ff;
+  --accent-foreground: #4338ca;
+
+  /* Sidebar / Binder Panel (Cool Lavender-Gray Tint) */
+  --sidebar: #f6f5fd;
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #4f46e5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebe9fb;
+  --sidebar-accent-foreground: #312e81;
+  --sidebar-border: #e5e3f3;
+  --sidebar-scrollbar: #b4b0f5;
+
+  /* Borders, Inputs & Focus Rings */
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #4f46e5;
+
+  /* Destructive & Manuscript Scene Status Indicators */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --status-draft: #d97706; /* Amber indicator bar */
+  --status-revised: #16a34a; /* Green indicator bar */
+  --status-flagged: #dc2626; /* Red indicator bar */
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0f1017;
+  --foreground: #f3f4f6;
+
+  --card: #161822;
+  --card-foreground: #f3f4f6;
+  --popover: #161822;
+  --popover-foreground: #f3f4f6;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1e1d33;
+  --secondary-foreground: #c7d2fe;
+
+  --muted: #1e202c;
+  --muted-foreground: #9ca3af;
+
+  --accent: #23223b;
+  --accent-foreground: #e0e7ff;
+
+  --sidebar: #141320;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #6366f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #222038;
+  --sidebar-accent-foreground: #e0e7ff;
+  --sidebar-border: #27253d;
+  --sidebar-scrollbar: #4f46e5;
+
+  --border: #262938;
+  --input: #32364a;
+  --ring: #6366f1;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --status-draft: #f59e0b;
+  --status-revised: #22c55e;
+  --status-flagged: #ef4444;
 }
 
 @theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-scrollbar: var(--sidebar-scrollbar);
+
+  --color-status-draft: var(--status-draft);
+  --color-status-revised: var(--status-revised);
+  --color-status-flagged: var(--status-flagged);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
 }
