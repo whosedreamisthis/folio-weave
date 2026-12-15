@@ -1,5 +1,5 @@
 "use client";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Manuscript, Chapter, Part } from "@/types/manuscript";
 import { isManuscript, isChapter, isPart } from "@/lib/manuscriptUtils";
 import LeftSidebarTitle from "../left-sidebar/LeftSidebarTitle";
@@ -8,6 +8,7 @@ import { Bookmark, Layers, ScrollText } from "lucide-react";
 import ManuscriptHead from "./ManuscriptHead";
 
 export default function ManuscriptView() {
+  const [activeManuscriptNode, setActiveManuscriptNode] = useState<string>("");
   const [expandedKeys, setExpandedKeys] = useState<Set<string>>(() => {
     const keys = new Set<string>();
     for (const partId of Object.keys(initialManuscriptStore.parts)) {
@@ -20,17 +21,29 @@ export default function ManuscriptView() {
   });
 
   const toggleExpanded = (key: string) => {
+    console.log("TOGGLE", key);
     setExpandedKeys((prev) => {
       const next = new Set(prev);
       if (next.has(key)) {
+        console.log("delete toggleExpanded", key);
         next.delete(key);
       } else {
         next.add(key);
+        console.log("add toggleExpanded", key);
       }
       return next;
     });
   };
   const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(true);
+
+  useEffect(() => {
+    const root = initialManuscriptStore.manuscript;
+    const firstChild =
+      root.childrenIds && root.childrenIds.length > 0
+        ? root.childrenIds[0]
+        : "";
+    setActiveManuscriptNode(firstChild);
+  }, []);
   const renderManuscriptTree = (
     root: Manuscript | Chapter | Part,
     level: number,
@@ -42,7 +55,6 @@ export default function ManuscriptView() {
             const [kind, rawId] = childId.split(":");
             const id = Number(rawId);
             const isExpanded = expandedKeys.has(childId);
-            console.log("IS EXPANDED", childId, isExpanded);
 
             if (kind === "part") {
               const part = initialManuscriptStore.parts[id];
@@ -59,6 +71,8 @@ export default function ManuscriptView() {
                       onToggle={() => {
                         toggleExpanded(childId);
                       }}
+                      isActive={activeManuscriptNode === childId}
+                      setActive={() => setActiveManuscriptNode(childId)}
                     />
                     {isExpanded && renderManuscriptTree(part, level + 1)}
                   </div>
@@ -79,6 +93,8 @@ export default function ManuscriptView() {
                     isExpandable
                     isExpanded={isExpanded}
                     onToggle={() => toggleExpanded(childId)}
+                    isActive={activeManuscriptNode === childId}
+                    setActive={() => setActiveManuscriptNode(childId)}
                   />
 
                   {isExpanded && renderManuscriptTree(chapter, level + 1)}
@@ -108,6 +124,8 @@ export default function ManuscriptView() {
                     isExpandable
                     isExpanded={isExpanded}
                     onToggle={() => toggleExpanded(nodeKey)}
+                    isActive={activeManuscriptNode === nodeKey}
+                    setActive={() => setActiveManuscriptNode(nodeKey)}
                   />
                   {isExpanded && renderManuscriptTree(chapter, level + 1)}
                 </div>
@@ -123,12 +141,16 @@ export default function ManuscriptView() {
           {root.sceneIds.map((sceneId) => {
             const scene = initialManuscriptStore.scenes[sceneId];
             if (!scene) return null;
+            const nodeKey = `scene:${sceneId}`;
+
             return (
               <li key={sceneId}>
                 <ManuscriptHead
                   icon={ScrollText}
                   title={scene.title}
                   level={level}
+                  isActive={activeManuscriptNode === nodeKey}
+                  setActive={() => setActiveManuscriptNode(nodeKey)}
                 />
               </li>
             );

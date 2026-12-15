@@ -8,6 +8,8 @@ interface ManuscriptHeadProps {
   isExpandable?: boolean;
   isExpanded?: boolean;
   onToggle?: () => void;
+  setActive?: () => void;
+  isActive?: boolean;
 }
 export default function ManuscriptHead({
   icon: Icon,
@@ -16,21 +18,26 @@ export default function ManuscriptHead({
   isExpandable,
   isExpanded,
   onToggle,
+  setActive,
+  isActive,
 }: ManuscriptHeadProps) {
   const [isHovering, setIsHovering] = useState<boolean>(false);
-  console.log(
-    "LEVEL",
-    level,
-    title,
-    `flex gap-2 items-center text-black text-sm`,
-  );
+
   return (
     <div
+      onClick={setActive}
       style={{ paddingLeft: `${level * 1.5}rem` }}
-      className={`flex gap-2 items-center text-black text-sm my-2 cursor-pointer`}
+      className={`flex gap-2 items-center text-sm my-2 cursor-pointer py-2 rounded-md
+        ${isActive ? "text-white bg-primary" : "text-black bg-secondary/50"}
+        `}
     >
       <div
-        onClick={isExpandable ? onToggle : undefined}
+        onClick={(e) => {
+          if (isExpandable && onToggle) {
+            e.stopPropagation();
+            onToggle();
+          }
+        }}
         onMouseEnter={() => {
           setIsHovering(true);
         }}
