@@ -1,24 +1,18 @@
 "use client";
 import { type ReactNode, useEffect, useState } from "react";
-import { Manuscript, Chapter, Part } from "@/types/manuscript";
+import { Manuscript, Chapter, Part, ManuscriptStore } from "@/types/manuscript";
 import { isManuscript, isChapter, isPart } from "@/lib/manuscriptUtils";
 import LeftSidebarTitle from "../left-sidebar/LeftSidebarTitle";
 import { initialManuscriptStore } from "@/data/manuscript";
 import { Bookmark, Layers, ScrollText } from "lucide-react";
 import ManuscriptHead from "./ManuscriptHead";
+import { loadManuscriptStore, seedInitialManuscriptIfEmpty } from "@/lib/db";
 
 export default function ManuscriptView() {
   const [activeManuscriptNode, setActiveManuscriptNode] = useState<string>("");
-  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(() => {
-    const keys = new Set<string>();
-    for (const partId of Object.keys(initialManuscriptStore.parts)) {
-      keys.add(`part:${partId}`);
-    }
-    for (const chapterId of Object.keys(initialManuscriptStore.chapters)) {
-      keys.add(`chapter:${chapterId}`);
-    }
-    return keys;
-  });
+  const [manuscriptStore, setManuscriptStore] =
+    useState<ManuscriptStore | null>(null);
+  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
 
   const toggleExpanded = (key: string) => {
     console.log("TOGGLE", key);
@@ -37,17 +31,36 @@ export default function ManuscriptView() {
   const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(true);
 
   useEffect(() => {
-    const root = initialManuscriptStore.manuscript;
-    const firstChild =
-      root.childrenIds && root.childrenIds.length > 0
-        ? root.childrenIds[0]
-        : "";
-    setActiveManuscriptNode(firstChild);
+    async function setup() {
+      await seedInitialManuscriptIfEmpty(initialManuscriptStore);
+
+      const mStore = await loadManuscriptStore();
+      const root = mStore?.manuscript;
+      const firstChild =
+        root && root.childrenIds && root.childrenIds.length > 0
+          ? root.childrenIds[0]
+          : "";
+      setActiveManuscriptNode(firstChild);
+      setManuscriptStore(mStore);
+
+      const keys = new Set<string>();
+      if (mStore) {
+        for (const partId of Object.keys(mStore.parts)) {
+          keys.add(`part:${partId}`);
+        }
+        for (const chapterId of Object.keys(mStore.chapters)) {
+          keys.add(`chapter:${chapterId}`);
+        }
+        setExpandedKeys(keys);
+      }
+    }
+    setup();
   }, []);
   const renderManuscriptTree = (
     root: Manuscript | Chapter | Part,
     level: number,
   ): ReactNode => {
+    if (!manuscriptStore) return;
     if (isManuscript(root)) {
       return (
         <ul>
@@ -57,7 +70,7 @@ export default function ManuscriptView() {
             const isExpanded = expandedKeys.has(childId);
 
             if (kind === "part") {
-              const part = initialManuscriptStore.parts[id];
+              const part = manuscriptStore.parts[id];
               if (!part) return null;
               return (
                 <li key={childId}>
@@ -80,7 +93,7 @@ export default function ManuscriptView() {
               );
             }
 
-            const chapter = initialManuscriptStore.chapters[id];
+            const chapter = manuscriptStore.chapters[id];
             if (!chapter) return null;
 
             return (
@@ -109,7 +122,7 @@ export default function ManuscriptView() {
       return (
         <ul>
           {root.chapterIds.map((chapterId) => {
-            const chapter = initialManuscriptStore.chapters[chapterId];
+            const chapter = manuscriptStore.chapters[chapterId];
 
             if (!chapter) return null;
             const nodeKey = `chapter:${chapterId}`;
@@ -139,7 +152,7 @@ export default function ManuscriptView() {
       return (
         <ul>
           {root.sceneIds.map((sceneId) => {
-            const scene = initialManuscriptStore.scenes[sceneId];
+            const scene = manuscriptStore.scenes[sceneId];
             if (!scene) return null;
             const nodeKey = `scene:${sceneId}`;
 
@@ -167,7 +180,8 @@ export default function ManuscriptView() {
         setIsExpanded={setManuscriptExpanded}
       />
       {manuscriptExpanded &&
-        renderManuscriptTree(initialManuscriptStore.manuscript, 1)}
+        manuscriptStore &&
+        renderManuscriptTree(manuscriptStore.manuscript, 1)}
     </div>
   );
 }
