@@ -2,10 +2,10 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Manuscript, Chapter, Part, ManuscriptStore } from "@/types/manuscript";
 import { isManuscript, isChapter, isPart } from "@/lib/manuscriptUtils";
-import LeftSidebarTitle from "../left-sidebar/LeftSidebarTitle";
+import LeftSidebarTitle from "./LeftSidebarTitle";
 import { initialManuscriptStore } from "@/data/manuscript";
 import { Bookmark, Layers, ScrollText } from "lucide-react";
-import ManuscriptHead from "./ManuscriptHead";
+import SidebarManuscriptHead from "./SidebarManuscriptHead";
 import { loadManuscriptStore, seedInitialManuscriptIfEmpty } from "@/lib/db";
 
 export default function ManuscriptView() {
@@ -75,7 +75,7 @@ export default function ManuscriptView() {
               return (
                 <li key={childId}>
                   <div>
-                    <ManuscriptHead
+                    <SidebarManuscriptHead
                       icon={Layers}
                       title={part.title}
                       level={level}
@@ -99,7 +99,7 @@ export default function ManuscriptView() {
             return (
               <li key={childId}>
                 <div>
-                  <ManuscriptHead
+                  <SidebarManuscriptHead
                     icon={Bookmark}
                     title={chapter.title}
                     level={level}
@@ -130,7 +130,7 @@ export default function ManuscriptView() {
             return (
               <li key={chapterId}>
                 <div>
-                  <ManuscriptHead
+                  <SidebarManuscriptHead
                     icon={Bookmark}
                     title={chapter.title}
                     level={level}
@@ -158,7 +158,7 @@ export default function ManuscriptView() {
 
             return (
               <li key={sceneId}>
-                <ManuscriptHead
+                <SidebarManuscriptHead
                   icon={ScrollText}
                   title={scene.title}
                   level={level}

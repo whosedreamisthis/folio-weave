@@ -1,6 +1,6 @@
 import React from "react";
 import Searchbar from "../Searchbar";
-import ManuscriptView from "../manuscript/ManuscriptView";
+import SidebarManuscriptView from "./SidebarManuscriptView";
 import Structure from "../structure/Structure";
 import Plots from "../plots/Plots";
 import Places from "../places/Places";
@@ -8,7 +8,7 @@ import Characters from "../characters/Characters";
 import Research from "../research/Research";
 
 const leftAsideItems = [
-  { title: "Manuscript", component: <ManuscriptView /> },
+  { title: "Manuscript", component: <SidebarManuscriptView /> },
   { title: "Structure", component: <Structure /> },
   { title: "Plots", component: <Plots /> },
   { title: "Places", component: <Places /> },

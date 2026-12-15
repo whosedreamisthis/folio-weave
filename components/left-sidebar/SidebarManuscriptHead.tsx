@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-interface ManuscriptHeadProps {
+interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
   title: string;
   level: number;
@@ -11,7 +11,7 @@ interface ManuscriptHeadProps {
   setActive?: () => void;
   isActive?: boolean;
 }
-export default function ManuscriptHead({
+export default function SidebarManuscriptHead({
   icon: Icon,
   title,
   level,
@@ -20,7 +20,7 @@ export default function ManuscriptHead({
   onToggle,
   setActive,
   isActive,
-}: ManuscriptHeadProps) {
+}: SidebarManuscriptHeadProps) {
   const [isHovering, setIsHovering] = useState<boolean>(false);
 
   return (
