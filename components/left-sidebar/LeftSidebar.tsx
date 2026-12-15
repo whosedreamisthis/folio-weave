@@ -6,18 +6,35 @@ import Plots from "../plots/Plots";
 import Places from "../places/Places";
 import Characters from "../characters/Characters";
 import Research from "../research/Research";
+import { getProjectById } from "@/app/projects/actions";
+import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
 
-const leftAsideItems = [
-  { title: "Manuscript", component: <SidebarManuscriptView /> },
-  { title: "Structure", component: <Structure /> },
-  { title: "Plots", component: <Plots /> },
-  { title: "Places", component: <Places /> },
-  { title: "Characters", component: <Characters /> },
-  { title: "Research", component: <Research /> },
+export default async function LeftSidebar({
+  projectId,
+}: {
+  projectId: string;
+}) {
+  const { manuscript, firstScene } =
+    await getManuscriptWithFirstScene(projectId);
 
-  // "Utilities",
-];
-export default function LeftSidebar() {
+  const leftAsideItems = [
+    {
+      title: "Manuscript",
+      component: (
+        <SidebarManuscriptView
+          manuscript={manuscript}
+          firstScene={firstScene}
+        />
+      ),
+    },
+    { title: "Structure", component: <Structure /> },
+    { title: "Plots", component: <Plots /> },
+    { title: "Places", component: <Places /> },
+    { title: "Characters", component: <Characters /> },
+    { title: "Research", component: <Research /> },
+
+    // "Utilities",
+  ];
   return (
     <div className="w-[300px] bg-secondary/50 flex flex-col gap-3">
       <Searchbar />

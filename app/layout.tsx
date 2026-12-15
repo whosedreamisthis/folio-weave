@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import LeftSidebar from "@/components/left-sidebar/LeftSidebar";
+import { Suspense } from "react";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -19,9 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body className={`min-h-full flex flex-col ${roboto.className}`}>
-        <div className="flex">
-          <LeftSidebar /> {children}
-        </div>
+        <div className="flex">{children}</div>
         {/* <LeftSidebar /> */}
       </body>
     </html>

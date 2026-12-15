@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Like {
+  id        String   @id
+  userId    String
+  recipeId  String
+  createdAt DateTime @default(now())
+  Recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+}
+
+model Recipe {
+  id           String        @id
+  title        String
+  description  String
+  author       String
+  authorId     String
+  prepTime     Int
+  cookTime     Int
+  image        String        @default("/placeholder-recipe.jpg")
+  categories   String[]
+  ingredients  Json
+  instructions String[]
+  createdAt    DateTime      @default(now())
+  Like         Like[]
+  SavedRecipe  SavedRecipe[]
+}
+
+model SavedRecipe {
+  id        String   @id
+  userId    String
+  recipeId  String
+  createdAt DateTime @default(now())
+  Recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+}
+
+enum SceneStatus {
+  draft
+  revised
+  final
+}
+
+model Project {
+  id         String      @id @default(cuid())
+  title      String
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  manuscript Manuscript?
+}
+
+model Manuscript {
+  id          Int       @id @default(autoincrement())
+  projectId   String    @unique
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  childrenIds String[]  @default([])
+  parts       Part[]
+  chapters    Chapter[]
+  scenes      Scene[]
+}
+
+model Part {
+  id           Int        @id @default(autoincrement())
+  title        String
+  chapterIds   Int[]      @default([])
+  manuscriptId Int
+  manuscript   Manuscript @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+}
+
+model Chapter {
+  id           Int        @id @default(autoincrement())
+  title        String
+  sceneIds     Int[]      @default([])
+  manuscriptId Int
+  manuscript   Manuscript @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+}
+
+model Scene {
+  id           Int         @id @default(autoincrement())
+  title        String
+  text         String      @default("")
+  summary      String?
+  status       SceneStatus @default(draft)
+  manuscriptId Int
+  manuscript   Manuscript  @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+}

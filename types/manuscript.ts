@@ -3,7 +3,7 @@ export type Scene = {
   id: number;
   title: string;
   text: string;
-  summary?: string;
+  summary?: string | null;
   status?: SceneStatus;
 };
 
@@ -24,10 +24,6 @@ export type ManuscriptChildKey = `part:${number}` | `chapter:${number}`;
 export type Manuscript = {
   id: number;
   childrenIds: ManuscriptChildKey[];
-};
-
-export type ManuscriptStore = {
-  manuscript: Manuscript;
   parts: Record<number, Part>;
   chapters: Record<number, Chapter>;
   scenes: Record<number, Scene>;
