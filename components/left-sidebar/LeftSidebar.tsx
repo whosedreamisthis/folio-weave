@@ -36,15 +36,17 @@ export default async function LeftSidebar({
     // "Utilities",
   ];
   return (
-    <div className="w-[300px] bg-secondary/50 flex flex-col gap-3">
-      <Searchbar />
-      <ul className="flex flex-col m-5 gap-4">
-        {leftAsideItems.map((item, index) => (
-          <li key={index} className="text-primary">
-            {item.component}
-          </li>
-        ))}
-      </ul>
+    <div className="flex-1 min-h-0 overflow-y-auto">
+      <div className="w-[300px] bg-secondary/50 flex flex-col gap-3">
+        <Searchbar />
+        <ul className="flex flex-col m-5 gap-4">
+          {leftAsideItems.map((item, index) => (
+            <li key={index} className="text-primary">
+              {item.component}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

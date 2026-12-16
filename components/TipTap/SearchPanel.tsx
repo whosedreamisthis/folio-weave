@@ -4,11 +4,9 @@ import { CaseSensitive, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 export default function SearchPanel({
   editor,
-  isOpen,
   onClose,
 }: {
   editor: Editor | null;
-  isOpen: boolean;
   onClose: () => void;
 }) {
   const {
@@ -35,7 +33,7 @@ export default function SearchPanel({
   if (!isVisible) return null;
 
   return (
-    <div role="search" className={`${isOpen ? "" : "hidden"} w-full`}>
+    <div role="search" className={`w-full`}>
       <div className="flex flex-col gap-2">
         <div className="flex gap-3 items-center justify-center mx-10">
           <input

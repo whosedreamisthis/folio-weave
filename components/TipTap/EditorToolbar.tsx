@@ -1,21 +1,28 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import UndoRedoButton from "@/components/TipTap/UndoRedoButton";
 import MarkButton from "@/components/TipTap/MarkButton";
 import { useManuscriptEditor } from "@/context/EditorContext";
 import SearchPanel from "@/components/TipTap/SearchPanel";
 import SearchAndReplaceButton from "./SearchAndReplaceButton";
 import useEditorContext from "@/store/manuscriptStore";
+import FontSizePanel from "./FontSizePanel";
+import { LetterT } from "lucide-react";
 
 export default function EditorToolbar() {
   const { editor, setIsSearchPanelOpen, isSearchPanelOpen } =
     useManuscriptEditor();
+  const [isFontSizePanelOpen, setIsFontSizePanelOpen] = useState(true);
 
   function togglePanelHandler() {
     setIsSearchPanelOpen(!isSearchPanelOpen);
   }
+
+  useEffect(() => {
+    editor?.chain().focus().setFontSize("12px").run();
+  }, []);
   return (
-    <div className="w-full border-b py-2">
+    <div className="relative w-full border-b py-2">
       <div className="flex flex-col justify-center items-center gap-3">
         <div className="flex justify-center gap-3 items-center">
           <UndoRedoButton
@@ -37,15 +44,29 @@ export default function EditorToolbar() {
             onToggle={togglePanelHandler}
             isOpen={isSearchPanelOpen}
           />
+          <button
+            onClick={() => {
+              setIsFontSizePanelOpen(!isFontSizePanelOpen);
+            }}
+          >
+            <LetterT size={20} />
+          </button>
         </div>
 
-        <SearchPanel
-          editor={editor}
-          isOpen={isSearchPanelOpen}
-          onClose={() => {
-            setIsSearchPanelOpen(false);
-          }}
-        />
+        {isSearchPanelOpen && (
+          <SearchPanel
+            editor={editor}
+            onClose={() => {
+              setIsSearchPanelOpen(false);
+            }}
+          />
+        )}
+
+        {isFontSizePanelOpen && (
+          <div className="absolute top-full right-40 -translate-x-1/2 mt-2 z-30">
+            <FontSizePanel editor={editor} />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -8,7 +8,11 @@ async function SidebarLoader({
 }) {
   const { projectId } = await params;
 
-  return <LeftSidebar projectId={projectId} />;
+  return (
+    <div className="flex flex-col h-dvh shrink-0 overflow-hidden custom-scroll">
+      <LeftSidebar projectId={projectId} />
+    </div>
+  );
 }
 export default function layout({
   children,
