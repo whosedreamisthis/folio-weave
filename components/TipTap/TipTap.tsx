@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, EditorContext } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { saveSceneText } from "@/actions/scene-actions";
 import type { Scene } from "@/types/manuscript";
 import "./TipTap.css";
+import { useManuscriptEditor } from "@/context/EditorContext";
 
 const Tiptap = ({ scene }: { scene: Scene }) => {
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestTextRef = useRef(scene.text);
   const lastSavedRef = useRef(scene.text);
+  const { setEditor } = useManuscriptEditor();
 
   const flushSave = async (html: string) => {
     if (html === lastSavedRef.current) return;
@@ -40,6 +42,13 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
       void flushSave(latestTextRef.current);
     },
   });
+  useEffect(() => {
+    if (editor) {
+      setEditor(editor);
+    }
+
+    return () => setEditor(null);
+  }, [editor, setEditor]);
 
   useEffect(() => {
     latestTextRef.current = scene.text;
@@ -53,7 +62,11 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
     };
   }, []);
 
-  return <EditorContent editor={editor} />;
+  return (
+    <EditorContext.Provider value={{ editor }}>
+      <EditorContent editor={editor} role="presentation" />
+    </EditorContext.Provider>
+  );
 };
 
 export default Tiptap;

@@ -1,6 +1,6 @@
 "use client";
 import { Suspense } from "react";
-import Tiptap from "../TipTap";
+import Tiptap from "../TipTap/TipTap";
 import { Scene } from "@/types/manuscript";
 import useManuscriptStore from "@/store/manuscriptStore";
 export default function SceneEditor({ sceneId }: { sceneId: number }) {

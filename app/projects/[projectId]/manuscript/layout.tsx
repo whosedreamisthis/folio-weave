@@ -1,11 +1,14 @@
 import React, { ReactNode } from "react";
-import EditorBar from "@/components/manuscript/EditorBar";
+import EditorToolbar from "@/components/TipTap/EditorToolbar";
+import EditorProvider from "@/context/EditorContext";
 
 export default function layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-3 w-full">
-      <EditorBar />
-      {children}
+      <EditorProvider>
+        <EditorToolbar />
+        {children}
+      </EditorProvider>
     </div>
   );
 }
