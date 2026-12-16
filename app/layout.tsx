@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import LeftSidebar from "@/components/left-sidebar/LeftSidebar";
 import { Suspense } from "react";
+import EditorProvider from "@/context/EditorContext";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -20,8 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body className={`min-h-full flex flex-col ${roboto.className}`}>
-        <div className="flex-1">{children}</div>
-        {/* <LeftSidebar /> */}
+        <EditorProvider>
+          <div className="flex-1">{children}</div>
+        </EditorProvider>
       </body>
     </html>
   );

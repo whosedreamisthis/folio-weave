@@ -5,17 +5,24 @@ import { useContext, createContext, useState, ReactNode } from "react";
 type EditorContextType = {
   editor: Editor | null;
   setEditor: (editor: Editor | null) => void;
+  isSearchPanelOpen: boolean;
+  setIsSearchPanelOpen: (isOpen: boolean) => void;
 };
 
 const EditorContext = createContext<EditorContextType>({
   editor: null,
   setEditor: () => {},
+  isSearchPanelOpen: false,
+  setIsSearchPanelOpen: (isOpen: boolean) => {},
 });
 
 export default function EditorProvider({ children }: { children: ReactNode }) {
   const [editor, setEditor] = useState<Editor | null>(null);
+  const [isSearchPanelOpen, setIsSearchPanelOpen] = useState(false);
   return (
-    <EditorContext.Provider value={{ editor, setEditor }}>
+    <EditorContext.Provider
+      value={{ editor, setEditor, isSearchPanelOpen, setIsSearchPanelOpen }}
+    >
       {children}
     </EditorContext.Provider>
   );

@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import useManuscriptStore from "@/store/manuscriptStore";
 import { createNodeUrl } from "@/lib/manuscriptUtils";
+import { useManuscriptEditor } from "@/context/EditorContext";
 
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
@@ -34,10 +35,12 @@ export default function SidebarManuscriptHead({
 
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const router = useRouter();
+  const { setIsSearchPanelOpen } = useManuscriptEditor();
   function clickHandler() {
     const url = createNodeUrl(type, id, projectId);
     router.replace(url);
-
+    setIsSearchPanelOpen(false);
+    console.log("SET IS SEARCH PANEL TO FALSE");
     if (setActive) setActive();
   }
   return (

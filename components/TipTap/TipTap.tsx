@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useEditor, EditorContent, EditorContext } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import { FindAndReplace } from "@tiptap/extension-find-and-replace";
+
 import { saveSceneText } from "@/actions/scene-actions";
 import type { Scene } from "@/types/manuscript";
 import "./TipTap.css";
@@ -14,6 +16,7 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   const latestTextRef = useRef(scene.text);
   const lastSavedRef = useRef(scene.text);
   const { setEditor } = useManuscriptEditor();
+  const prevSceneIdRef = useRef<string | number | null>(null);
 
   const flushSave = async (html: string) => {
     if (html === lastSavedRef.current) return;
@@ -24,7 +27,7 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   };
 
   const editor = useEditor({
-    extensions: [StarterKit],
+    extensions: [StarterKit, FindAndReplace.configure({ injectCSS: false })],
     content: `<p>${scene.text}</p>`,
     // Don't render immediately on the server to avoid SSR issues
     immediatelyRender: false,
@@ -51,9 +54,13 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   }, [editor, setEditor]);
 
   useEffect(() => {
-    latestTextRef.current = scene.text;
-    lastSavedRef.current = scene.text;
-    editor?.commands.setContent(scene.text, { emitUpdate: false });
+    if (!editor) return;
+    if (prevSceneIdRef.current !== scene.id) {
+      prevSceneIdRef.current = scene.id;
+      latestTextRef.current = scene.text;
+      lastSavedRef.current = scene.text;
+      editor.commands.setContent(scene.text, { emitUpdate: false });
+    }
   }, [scene.id, scene.text, editor]);
 
   useEffect(() => {
