@@ -12,7 +12,7 @@ import { LetterT } from "lucide-react";
 export default function EditorToolbar() {
   const { editor, setIsSearchPanelOpen, isSearchPanelOpen } =
     useManuscriptEditor();
-  const [isFontSizePanelOpen, setIsFontSizePanelOpen] = useState(true);
+  const [isFontSizePanelOpen, setIsFontSizePanelOpen] = useState(false);
 
   function togglePanelHandler() {
     setIsSearchPanelOpen(!isSearchPanelOpen);
