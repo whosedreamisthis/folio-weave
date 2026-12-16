@@ -4,8 +4,8 @@ import { useState } from "react";
 
 interface LeftSidebarTitleProps {
   title: string;
-  isExpanded: boolean;
-  setIsExpanded: (expand: boolean) => void;
+  isExpanded?: boolean;
+  setIsExpanded?: (expand: boolean) => void;
 }
 export default function LeftSidebarTitle({
   title,
@@ -15,7 +15,7 @@ export default function LeftSidebarTitle({
   return (
     <div
       className="flex items-center justify-start gap-3 cursor-pointer"
-      onClick={() => setIsExpanded(!isExpanded)}
+      onClick={() => setIsExpanded && setIsExpanded(!isExpanded)}
     >
       {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
       <h2 className="font-semibold">{title}</h2>

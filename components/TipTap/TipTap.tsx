@@ -9,6 +9,7 @@ import { saveSceneText } from "@/actions/scene-actions";
 import type { Scene } from "@/types/manuscript";
 import "./TipTap.css";
 import { useManuscriptEditor } from "@/context/EditorContext";
+import { TextStyle, FontSize } from "@tiptap/extension-text-style";
 
 const Tiptap = ({ scene }: { scene: Scene }) => {
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
@@ -27,7 +28,12 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   };
 
   const editor = useEditor({
-    extensions: [StarterKit, FindAndReplace.configure({ injectCSS: false })],
+    extensions: [
+      StarterKit,
+      FindAndReplace.configure({ injectCSS: false }),
+      TextStyle,
+      FontSize,
+    ],
     content: scene.text,
     // Don't render immediately on the server to avoid SSR issues
     immediatelyRender: false,
