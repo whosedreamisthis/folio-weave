@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { saveSceneText } from "@/actions/scene-actions";
+import type { Scene } from "@/types/manuscript";
+import "./TipTap.css";
+
+const Tiptap = ({ scene }: { scene: Scene }) => {
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestTextRef = useRef(scene.text);
+  const lastSavedRef = useRef(scene.text);
+
+  const flushSave = async (html: string) => {
+    if (html === lastSavedRef.current) return;
+    setStatus("saving");
+    await saveSceneText(scene.id, html);
+    lastSavedRef.current = html;
+    setStatus("saved");
+  };
+
+  const editor = useEditor({
+    extensions: [StarterKit],
+    content: `<p>${scene.text}</p>`,
+    // Don't render immediately on the server to avoid SSR issues
+    immediatelyRender: false,
+    onUpdate: ({ editor: e }) => {
+      const html = e.getHTML();
+      latestTextRef.current = html;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => void flushSave(html), 1000);
+    },
+    onBlur: () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      void flushSave(latestTextRef.current);
+    },
+  });
+
+  useEffect(() => {
+    latestTextRef.current = scene.text;
+    lastSavedRef.current = scene.text;
+    editor?.commands.setContent(scene.text, { emitUpdate: false });
+  }, [scene.id, scene.text, editor]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  return <EditorContent editor={editor} />;
+};
+
+export default Tiptap;

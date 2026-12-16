@@ -1,0 +1,20 @@
+.tiptap {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  border: solid 1px #cccccc;
+  border-radius: 10px;
+}
+
+.tiptap:focus,
+.tiptap.ProseMirror-focused {
+  border-color: #6366f1;
+  border-width: 2px;
+  outline: none;
+}
