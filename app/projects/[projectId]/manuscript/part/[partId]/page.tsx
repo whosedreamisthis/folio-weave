@@ -26,10 +26,10 @@ async function PartLoader({
   );
 }
 
-export default function ChapterPage({
+export default function PartPage({
   params,
 }: {
-  params: Promise<{ projectId: string; sceneId: string }>;
+  params: Promise<{ projectId: string; partId: string }>;
 }) {
   return (
     <Suspense fallback="Loading...">

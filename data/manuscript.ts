@@ -1,6 +1,4 @@
-import { ManuscriptStore } from "@/types/manuscript";
-
-export const initialManuscriptStore: ManuscriptStore = {
+export const initialManuscriptStore = {
   manuscript: {
     id: 1,
     childrenIds: ["part:1", "chapter:3"],

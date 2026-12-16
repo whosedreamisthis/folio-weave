@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import dotenv from "dotenv";
+import { PrismaClient, SceneStatus } from "../lib/generated/prisma/client";
 
 for (const file of [".env.local", ".env"]) {
   const envPath = path.resolve(process.cwd(), file);
@@ -18,7 +19,7 @@ async function main() {
     const existingCount = await prisma.project.count();
     if (existingCount > 0) {
       console.log(
-        `Database already contains ${existingCount} project(s); skipping seed.`
+        `Database already contains ${existingCount} project(s); skipping seed.`,
       );
       return;
     }
@@ -42,15 +43,18 @@ async function main() {
 
       const sceneIdMap = new Map<number, number>();
       const scenes = Object.values(initialManuscriptStore.scenes).sort(
-        (a, b) => a.id - b.id
+        (a, b) => a.id - b.id,
       );
       for (const scene of scenes) {
+        const summary = "summary" in scene ? (scene.summary ?? null) : null;
+        const status =
+          (scene.status as SceneStatus | undefined) ?? SceneStatus.draft;
         const created = await tx.scene.create({
           data: {
             title: scene.title,
             text: scene.text,
-            summary: scene.summary ?? null,
-            status: scene.status ?? "draft",
+            summary,
+            status,
             manuscriptId,
           },
         });
@@ -59,7 +63,7 @@ async function main() {
 
       const chapterIdMap = new Map<number, number>();
       const chapters = Object.values(initialManuscriptStore.chapters).sort(
-        (a, b) => a.id - b.id
+        (a, b) => a.id - b.id,
       );
       for (const chapter of chapters) {
         const created = await tx.chapter.create({
@@ -80,7 +84,7 @@ async function main() {
 
       const partIdMap = new Map<number, number>();
       const parts = Object.values(initialManuscriptStore.parts).sort(
-        (a, b) => a.id - b.id
+        (a, b) => a.id - b.id,
       );
       for (const part of parts) {
         const created = await tx.part.create({
@@ -99,8 +103,8 @@ async function main() {
         partIdMap.set(part.id, created.id);
       }
 
-      const remappedChildrenIds = initialManuscriptStore.manuscript.childrenIds.map(
-        (key) => {
+      const remappedChildrenIds =
+        initialManuscriptStore.manuscript.childrenIds.map((key) => {
           const { kind, id } = parseChildKey(key);
           const mappedId =
             kind === "part" ? partIdMap.get(id) : chapterIdMap.get(id);
@@ -108,8 +112,7 @@ async function main() {
             throw new Error(`Missing mapped ${kind} ID for ${id}`);
           }
           return `${kind}:${mappedId}`;
-        }
-      );
+        });
 
       await tx.manuscript.update({
         where: { id: manuscriptId },

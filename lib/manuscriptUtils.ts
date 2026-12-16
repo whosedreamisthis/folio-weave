@@ -131,3 +131,8 @@ export const createNodeUrl = (
   console.log("URL ", url);
   return url;
 };
+
+export function parseChildKey(key: string) {
+  const [kind, id]: [string, string] = key.split(":") as [string, string];
+  return { kind, id: Number(id) };
+}
