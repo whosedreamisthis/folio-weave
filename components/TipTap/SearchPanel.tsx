@@ -26,6 +26,7 @@ export default function SearchPanel({
     goToNext,
     goToPrevious,
     replaceCurrent,
+    replaceAll,
   } = useSearchAndReplace({
     editor,
     hideWhenUnavailable: true,
@@ -35,14 +36,14 @@ export default function SearchPanel({
 
   return (
     <div role="search" className={`${isOpen ? "" : "hidden"} w-full`}>
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-2">
         <div className="flex gap-3 items-center justify-center mx-10">
           <input
             aria-label="Search"
             value={searchTerm}
             disabled={!canSearch}
             onChange={(event) => setSearchTerm(event.target.value)}
-            className="border rounded-md flex-1 py-1 px-2"
+            className="border rounded-md flex-1 py-1 px-2 border-slate-400 focus:ring-primary/50 focus:ring-3 focus:outline-none"
             placeholder="Find"
           />
           <div className="flex gap-5 items-center ml-2">
@@ -76,21 +77,35 @@ export default function SearchPanel({
             </button>
           </div>
         </div>
-        <div className="flex gap-3"></div>
+        <div className="flex gap-4 items-center justify-center mx-10">
+          <input
+            aria-label="Replace"
+            placeholder="Replace with"
+            value={replaceTerm}
+            disabled={!canSearch}
+            onChange={(event) => setReplaceTerm(event.target.value)}
+            className="border rounded-md flex-1 py-1 px-2 focus:ring-primary/50 border-slate-400 focus:ring-3 focus:outline-none"
+          />
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={!canReplace}
+              onClick={replaceCurrent}
+              className="border border-slate-400  rounded-md px-2 py-1"
+            >
+              Replace
+            </button>
+            <button
+              type="button"
+              disabled={!canReplace}
+              onClick={replaceAll}
+              className="border border-slate-400  rounded-md px-2 py-1"
+            >
+              Replace All
+            </button>
+          </div>
+        </div>
       </div>
-      {/* 
-      <input
-        aria-label="Replace"
-        value={replaceTerm}
-        disabled={!canSearch}
-        onChange={(event) => setReplaceTerm(event.target.value)}
-      />
-      <span>{resultCountLabel}</span>
- 
- 
-      <button type="button" disabled={!canReplace} onClick={replaceCurrent}>
-        Replace
-      </button> */}
     </div>
   );
 }
