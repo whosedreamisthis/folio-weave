@@ -10,7 +10,6 @@ import useEditorContext from "@/store/manuscriptStore";
 export default function EditorToolbar() {
   const { editor, setIsSearchPanelOpen, isSearchPanelOpen } =
     useManuscriptEditor();
-  console.log("isSearchPanelOpen", isSearchPanelOpen);
 
   function togglePanelHandler() {
     setIsSearchPanelOpen(!isSearchPanelOpen);
@@ -44,8 +43,6 @@ export default function EditorToolbar() {
           editor={editor}
           isOpen={isSearchPanelOpen}
           onClose={() => {
-            console.log("CLOSE search panel ", isSearchPanelOpen);
-
             setIsSearchPanelOpen(false);
           }}
         />
