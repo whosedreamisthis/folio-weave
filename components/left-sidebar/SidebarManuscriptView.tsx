@@ -5,6 +5,7 @@ import { isManuscript, isChapter, isPart } from "@/lib/manuscriptUtils";
 import LeftSidebarTitle from "./LeftSidebarTitle";
 import { Bookmark, Layers, ScrollText } from "lucide-react";
 import SidebarManuscriptHead from "./SidebarManuscriptHead";
+import useManuscriptStore from "@/store/manuscriptStore";
 
 export default function SidebarManuscriptView({
   manuscript,
@@ -13,7 +14,9 @@ export default function SidebarManuscriptView({
   manuscript: Manuscript | null | undefined;
   firstScene: Scene | null;
 }) {
-  const [activeManuscriptNode, setActiveManuscriptNode] = useState<string>("");
+  const activeNode = useManuscriptStore((state) => state.activeNode);
+  const setActiveNode = useManuscriptStore((state) => state.setActiveNode);
+
   const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
 
   const toggleExpanded = (key: string) => {
@@ -39,16 +42,7 @@ export default function SidebarManuscriptView({
       }
 
       const root = manuscript;
-      if (firstScene) {
-        const nodeKey = `scene:${firstScene.id}`;
-        setActiveManuscriptNode(nodeKey);
-      } else {
-        const firstChild =
-          root && root.childrenIds && root.childrenIds.length > 0
-            ? root.childrenIds[0]
-            : "";
-        setActiveManuscriptNode(firstChild);
-      }
+
       const keys = new Set<string>();
 
       for (const partId of Object.keys(manuscript.parts)) {
@@ -92,8 +86,8 @@ export default function SidebarManuscriptView({
                       onToggle={() => {
                         toggleExpanded(childId);
                       }}
-                      isActive={activeManuscriptNode === childId}
-                      setActive={() => setActiveManuscriptNode(childId)}
+                      isActive={activeNode === childId}
+                      setActive={() => setActiveNode(childId)}
                     />
                     {isExpanded &&
                       renderManuscriptTree(manuscript, part, level + 1)}
@@ -117,8 +111,8 @@ export default function SidebarManuscriptView({
                     isExpandable
                     isExpanded={isExpanded}
                     onToggle={() => toggleExpanded(childId)}
-                    isActive={activeManuscriptNode === childId}
-                    setActive={() => setActiveManuscriptNode(childId)}
+                    isActive={activeNode === childId}
+                    setActive={() => setActiveNode(childId)}
                   />
 
                   {isExpanded &&
@@ -151,8 +145,8 @@ export default function SidebarManuscriptView({
                     isExpandable
                     isExpanded={isExpanded}
                     onToggle={() => toggleExpanded(nodeKey)}
-                    isActive={activeManuscriptNode === nodeKey}
-                    setActive={() => setActiveManuscriptNode(nodeKey)}
+                    isActive={activeNode === nodeKey}
+                    setActive={() => setActiveNode(nodeKey)}
                   />
                   {isExpanded &&
                     renderManuscriptTree(manuscript, chapter, level + 1)}
@@ -179,8 +173,8 @@ export default function SidebarManuscriptView({
                   id={scene.id}
                   type="scene"
                   level={level}
-                  isActive={activeManuscriptNode === nodeKey}
-                  setActive={() => setActiveManuscriptNode(nodeKey)}
+                  isActive={activeNode === nodeKey}
+                  setActive={() => setActiveNode(nodeKey)}
                 />
               </li>
             );

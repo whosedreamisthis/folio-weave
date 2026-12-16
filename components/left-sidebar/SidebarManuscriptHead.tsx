@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import useManuscriptStore from "@/store/manuscriptStore";
+import { createNodeUrl } from "@/lib/manuscriptUtils";
 
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
@@ -30,25 +31,11 @@ export default function SidebarManuscriptHead({
   isActive,
 }: SidebarManuscriptHeadProps) {
   const projectId = useManuscriptStore((state) => state.projectId);
-  console.log("PROJECT ID", projectId);
+
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const router = useRouter();
   function clickHandler() {
-    let urlEnd = "";
-    switch (type) {
-      case "chapter":
-        urlEnd = `/chapter/${id}`;
-        break;
-      case "part":
-        urlEnd = `/part/${id}`;
-        break;
-      case "scene":
-        urlEnd = `/scene/${id}`;
-        break;
-      default:
-        throw new Error("invalid manuscript item type");
-    }
-    const url = `http://localhost:3000/projects/${projectId}/manuscript/${urlEnd}`;
+    const url = createNodeUrl(type, id, projectId);
     router.replace(url);
 
     if (setActive) setActive();
