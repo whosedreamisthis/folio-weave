@@ -22,7 +22,7 @@ export default function layout({
       <Suspense fallback="Loading">
         <SidebarLoader params={params} />
       </Suspense>
-      <div>{children}</div>
+      <div className="flex-1 min-w-0">{children}</div>
     </div>
   );
 }

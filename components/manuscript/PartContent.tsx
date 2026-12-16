@@ -6,7 +6,7 @@ export default function ChapterContent({ partId }: { partId: number }) {
   const part = manuscript?.parts[partId];
   return (
     <div className="w-full min-w-0 flex justify-end">
-      <h1 className="flex-1 w-full font-bold text-2xl text-end">
+      <h1 className="flex-1 w-full font-bold text-2xl text-center">
         {part?.title ?? "Untitled Chapter"}
       </h1>
     </div>
