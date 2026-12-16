@@ -84,6 +84,8 @@ export default function SidebarManuscriptView({
                     <SidebarManuscriptHead
                       icon={Layers}
                       title={part.title}
+                      id={part.id}
+                      type="part"
                       level={level}
                       isExpandable
                       isExpanded={isExpanded}
@@ -109,6 +111,8 @@ export default function SidebarManuscriptView({
                   <SidebarManuscriptHead
                     icon={Bookmark}
                     title={chapter.title}
+                    id={chapter.id}
+                    type="chapter"
                     level={level}
                     isExpandable
                     isExpanded={isExpanded}
@@ -141,6 +145,8 @@ export default function SidebarManuscriptView({
                   <SidebarManuscriptHead
                     icon={Bookmark}
                     title={chapter.title}
+                    id={chapter.id}
+                    type="chapter"
                     level={level}
                     isExpandable
                     isExpanded={isExpanded}
@@ -170,6 +176,8 @@ export default function SidebarManuscriptView({
                 <SidebarManuscriptHead
                   icon={ScrollText}
                   title={scene.title}
+                  id={scene.id}
+                  type="scene"
                   level={level}
                   isActive={activeManuscriptNode === nodeKey}
                   setActive={() => setActiveManuscriptNode(nodeKey)}

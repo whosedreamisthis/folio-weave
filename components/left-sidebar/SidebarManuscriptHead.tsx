@@ -1,9 +1,15 @@
+"use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import useManuscriptStore from "@/store/manuscriptStore";
+
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
   title: string;
+  id: number;
+  type: "chapter" | "part" | "scene";
   level: number;
   isExpandable?: boolean;
   isExpanded?: boolean;
@@ -14,6 +20,8 @@ interface SidebarManuscriptHeadProps {
 export default function SidebarManuscriptHead({
   icon: Icon,
   title,
+  id,
+  type,
   level,
   isExpandable,
   isExpanded,
@@ -21,11 +29,32 @@ export default function SidebarManuscriptHead({
   setActive,
   isActive,
 }: SidebarManuscriptHeadProps) {
+  const projectId = useManuscriptStore((state) => state.projectId);
   const [isHovering, setIsHovering] = useState<boolean>(false);
+  const router = useRouter();
+  function clickHandler() {
+    let urlEnd = "";
+    switch (type) {
+      case "chapter":
+        urlEnd = `/chapter/${id}`;
+        break;
+      case "part":
+        urlEnd = `/part/${id}`;
+        break;
+      case "scene":
+        urlEnd = `/scene/${id}`;
+        break;
+      default:
+        throw new Error("invalid manuscript item type");
+    }
+    const url = `http://localhost:3000/projects/${projectId}/manuscript/${urlEnd}`;
+    router.replace(url);
 
+    if (setActive) setActive();
+  }
   return (
     <div
-      onClick={setActive}
+      onClick={clickHandler}
       style={{ paddingLeft: `${level * 1.5}rem` }}
       className={`flex gap-2 items-center text-sm my-2 cursor-pointer py-2 rounded-md
         ${isActive ? "text-white bg-primary" : "text-black bg-secondary/50"}
