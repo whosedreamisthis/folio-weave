@@ -30,6 +30,7 @@ export default function SidebarManuscriptHead({
   isActive,
 }: SidebarManuscriptHeadProps) {
   const projectId = useManuscriptStore((state) => state.projectId);
+  console.log("PROJECT ID", projectId);
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const router = useRouter();
   function clickHandler() {
