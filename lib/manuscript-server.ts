@@ -1,10 +1,14 @@
 // lib/manuscript-server.ts
 import "server-only";
 import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { findFirstScene, toManuscriptMap } from "@/lib/manuscriptUtils";
 
 export const getManuscriptWithFirstScene = cache(async (projectId: string) => {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`manuscript-${projectId}`);
   if (!projectId) {
     return { manuscript: null, firstScene: null };
   }
