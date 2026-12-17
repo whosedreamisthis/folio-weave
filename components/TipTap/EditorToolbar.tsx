@@ -7,12 +7,14 @@ import SearchPanel from "@/components/TipTap/SearchPanel";
 import SearchAndReplaceButton from "./SearchAndReplaceButton";
 import useEditorContext from "@/store/manuscriptStore";
 import FontSizePanel from "./FontSizePanel";
-import { LetterT } from "lucide-react";
+import { BookA, LetterT } from "lucide-react";
+import ThesaurusPanel from "./ThesaurusPanel";
 
 export default function EditorToolbar() {
   const { editor, setIsSearchPanelOpen, isSearchPanelOpen } =
     useManuscriptEditor();
   const [isFontSizePanelOpen, setIsFontSizePanelOpen] = useState(false);
+  const [isThesaurusPanelOpen, setIsThesaurusPanelOpen] = useState(false);
 
   function togglePanelHandler() {
     setIsSearchPanelOpen(!isSearchPanelOpen);
@@ -46,10 +48,20 @@ export default function EditorToolbar() {
           />
           <button
             onClick={() => {
-              setIsFontSizePanelOpen(!isFontSizePanelOpen);
+              setIsFontSizePanelOpen((prev) => !prev);
+              setIsThesaurusPanelOpen(false);
             }}
           >
             <LetterT size={20} />
+          </button>
+
+          <button
+            onClick={() => {
+              setIsThesaurusPanelOpen((prev) => !prev);
+              setIsFontSizePanelOpen(false);
+            }}
+          >
+            <BookA size={20} />
           </button>
         </div>
 
@@ -65,6 +77,15 @@ export default function EditorToolbar() {
         {isFontSizePanelOpen && (
           <div className="absolute top-full right-40 -translate-x-1/2 mt-2 z-30">
             <FontSizePanel editor={editor} />
+          </div>
+        )}
+
+        {isThesaurusPanelOpen && (
+          <div className="absolute top-full right-24 -translate-x-1/2 mt-2 z-30">
+            <ThesaurusPanel
+              editor={editor}
+              onClose={() => setIsThesaurusPanelOpen(false)}
+            />
           </div>
         )}
       </div>
