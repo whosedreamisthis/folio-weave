@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-
+import { TooltipProvider } from "@/components/ui/tooltip";
 import EditorProvider from "@/context/EditorContext";
 import Navbar from "@/components/navbar/Navbar";
 
@@ -22,9 +22,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`h-full antialiased`}>
       <body className={`min-h-full flex flex-col ${roboto.className}`}>
         <Navbar />
-        <EditorProvider>
-          <div className="flex-1">{children}</div>
-        </EditorProvider>
+        <TooltipProvider>
+          <EditorProvider>
+            <div className="flex-1">{children}</div>
+          </EditorProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

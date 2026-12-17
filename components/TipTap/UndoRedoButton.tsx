@@ -3,7 +3,10 @@ import { useUndoRedo } from "../tiptap-ui/undo-redo-button";
 import { Badge, Redo, Undo } from "lucide-react";
 import { Editor } from "@tiptap/react";
 
-interface UndoRedoButtonProps {
+interface UndoRedoButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> {
   editor: Editor | null;
   action: "undo" | "redo";
 }
@@ -11,6 +14,7 @@ interface UndoRedoButtonProps {
 export default function UndoRedoButton({
   editor,
   action,
+  ...props
 }: UndoRedoButtonProps) {
   const { isVisible, canExecute, handleAction, label, Icon } = useUndoRedo({
     editor: editor,
@@ -23,15 +27,13 @@ export default function UndoRedoButton({
 
   return (
     <button
+      {...props}
       onClick={handleAction}
       disabled={!canExecute}
       aria-label={label}
-      className={`${canExecute ? "text-slate-800" : "text-slate-300"} ${canExecute ? "cursor-pointer" : "cursor-not-allowed"} `}
+      className={`${canExecute ? "text-slate-800" : "text-slate-300"} ${canExecute ? "cursor-pointer" : ""} `}
     >
       {action === "undo" ? <Undo size={20} /> : <Redo size={20} />}
-
-      {/* {label} */}
-      {/* {shortcutKeys && <Badge>{parseShortcutKeys({ shortcutKeys })}</Badge>} */}
     </button>
   );
 }

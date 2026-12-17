@@ -4,12 +4,19 @@ import { Badge } from "@/components/tiptap-ui-primitive/badge";
 import { Editor } from "@tiptap/react";
 import { LetterB, Italic } from "lucide-react";
 
-interface MarkButtonProps {
+interface MarkButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> {
   editor: Editor | null;
   type: "bold" | "italic";
 }
 
-export default function MarkButton({ editor, type }: MarkButtonProps) {
+export default function MarkButton({
+  editor,
+  type,
+  ...props
+}: MarkButtonProps) {
   const {
     isVisible,
     isActive,
@@ -21,7 +28,7 @@ export default function MarkButton({ editor, type }: MarkButtonProps) {
   } = useMark({
     editor: editor,
     type: type,
-    hideWhenUnavailable: true,
+    // hideWhenUnavailable: true,
     onToggled: () => console.log("Mark toggled!"),
   });
 
@@ -30,9 +37,10 @@ export default function MarkButton({ editor, type }: MarkButtonProps) {
   return (
     <button
       onClick={handleMark}
-      disabled={!canToggle}
-      aria-label={label}
-      aria-pressed={isActive}
+      {...props}
+      // disabled={!canToggle}
+      // aria-label={label}
+      // aria-pressed={isActive}
     >
       {type === "bold" && (
         <LetterB
