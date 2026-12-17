@@ -30,8 +30,8 @@ export default function WorkspaceShell({
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(true);
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
 
-  const anyMobileDrawerOpen =
-    !isMdUp && (isLeftSidebarOpen || isRightSidebarOpen);
+  const leftDrawerOpen = !isMdUp && isLeftSidebarOpen;
+  const rightDrawerOpen = isRightSidebarOpen;
 
   const leftMobileTransform = isLeftSidebarOpen
     ? "translateX(0px)"
@@ -72,9 +72,9 @@ export default function WorkspaceShell({
           }}
           aria-hidden="true"
           style={{ transition: "opacity 300ms ease-in-out" }}
-          className={`absolute inset-0 z-30 bg-black/40 md:hidden ${
-            anyMobileDrawerOpen
-              ? "opacity-100"
+          className={`absolute inset-0 z-30 bg-black/40  ${
+            leftDrawerOpen || rightDrawerOpen
+              ? "opacity-70"
               : "pointer-events-none opacity-0"
           }`}
         />
@@ -99,17 +99,11 @@ export default function WorkspaceShell({
         {/* Right Sidebar: same h-full height as desktop */}
         <aside
           style={{
-            marginRight: isMdUp
-              ? isRightSidebarOpen
-                ? "0px"
-                : "-300px"
-              : "0px",
-            transform: isMdUp ? "translateX(0px)" : rightMobileTransform,
-            transition: isMdUp
-              ? "margin-right 300ms ease-in-out"
-              : "transform 300ms ease-in-out",
+            marginRight: "0px",
+            transform: rightMobileTransform,
+            transition: "transform 300ms ease-in-out",
           }}
-          className="absolute inset-y-0 right-0 z-40 h-full w-[300px] max-w-[85vw] bg-background shadow-lg overflow-hidden md:static md:inset-auto md:z-auto md:max-w-none md:h-full md:shrink-0 md:shadow-none"
+          className="absolute inset-y-0 right-0 z-40 h-full w-[300px] max-w-[85vw] bg-background shadow-lg overflow-hidden "
         >
           {rightSidebar}
         </aside>
