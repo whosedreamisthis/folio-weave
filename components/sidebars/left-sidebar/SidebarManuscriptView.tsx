@@ -16,8 +16,8 @@ export default function SidebarManuscriptView({
 }) {
   const activeNode = useManuscriptStore((state) => state.activeNode);
   const setActiveNode = useManuscriptStore((state) => state.setActiveNode);
-
-  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
+  const expandedKeys = useManuscriptStore((state) => state.expandedKeys);
+  const setExpandedKeys = useManuscriptStore((state) => state.setExpandedKeys);
 
   const toggleExpanded = (key: string) => {
     setExpandedKeys((prev) => {
