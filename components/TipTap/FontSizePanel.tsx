@@ -3,7 +3,14 @@ import { useState } from "react";
 import { Editor } from "@tiptap/react";
 import { Check } from "lucide-react";
 
-const fontSizes = [10, 12, 14, 16, 18, 20];
+const fontSizes = [
+  { pt: 10, px: "13.33px" },
+  { pt: 12, px: "16px" },
+  { pt: 14, px: "18.67px" },
+  { pt: 16, px: "21.33px" },
+  { pt: 18, px: "24px" },
+  { pt: 20, px: "26.67px" },
+];
 export default function FontSizePanel({ editor }: { editor: Editor | null }) {
   const [currentFontSizeIndex, setCurrentFontSizeIndex] = useState(2);
   return (
@@ -16,20 +23,17 @@ export default function FontSizePanel({ editor }: { editor: Editor | null }) {
               className="text-sm flex justify-between items-center gap-10"
               onClick={(e) => {
                 e.stopPropagation();
-                console.log(
-                  "Setting font size",
-                  `${fontSizes[currentFontSizeIndex]}px`,
-                );
+
                 setCurrentFontSizeIndex(index);
                 editor
                   ?.chain()
                   // .focus()
-                  .setFontSize(`${fontSizes[index]}px`)
+                  .setFontSize(`${fontSizes[index].px}`)
 
                   .run();
               }}
             >
-              <p>{size} pt</p>
+              <p>{size.pt} pt</p>
               {currentFontSizeIndex === index && <Check size={14} />}
             </li>
           );
