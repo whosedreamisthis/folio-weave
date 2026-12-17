@@ -4,6 +4,7 @@ import "./globals.css";
 import LeftSidebar from "@/components/left-sidebar/LeftSidebar";
 import { Suspense } from "react";
 import EditorProvider from "@/context/EditorContext";
+import Navbar from "@/components/navbar/Navbar";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`h-full antialiased`}>
       <body className={`min-h-full flex flex-col ${roboto.className}`}>
+        <Navbar />
         <EditorProvider>
           <div className="flex-1">{children}</div>
         </EditorProvider>
