@@ -18,13 +18,15 @@ export default function EditorToolbar() {
 
   function togglePanelHandler() {
     setIsSearchPanelOpen(!isSearchPanelOpen);
+    setIsFontSizePanelOpen(false);
+    setIsThesaurusPanelOpen(false);
   }
 
   useEffect(() => {
     editor?.chain().focus().setFontSize("12px").run();
   }, []);
   return (
-    <div className="relative w-full border-b py-2">
+    <div className="relative w-full shrink-0 border-b py-2">
       <div className="flex flex-col justify-center items-center gap-3">
         <div className="flex justify-center gap-3 items-center">
           <UndoRedoButton
@@ -50,6 +52,7 @@ export default function EditorToolbar() {
             onClick={() => {
               setIsFontSizePanelOpen((prev) => !prev);
               setIsThesaurusPanelOpen(false);
+              setIsSearchPanelOpen(false);
             }}
           >
             <LetterT size={20} />
@@ -59,20 +62,12 @@ export default function EditorToolbar() {
             onClick={() => {
               setIsThesaurusPanelOpen((prev) => !prev);
               setIsFontSizePanelOpen(false);
+              setIsSearchPanelOpen(false);
             }}
           >
             <BookA size={20} />
           </button>
         </div>
-
-        {isSearchPanelOpen && (
-          <SearchPanel
-            editor={editor}
-            onClose={() => {
-              setIsSearchPanelOpen(false);
-            }}
-          />
-        )}
 
         {isFontSizePanelOpen && (
           <div className="absolute top-full right-40 -translate-x-1/2 mt-2 z-30">

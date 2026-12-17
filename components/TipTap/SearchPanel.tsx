@@ -33,9 +33,9 @@ export default function SearchPanel({
   if (!isVisible) return null;
 
   return (
-    <div role="search" className={`w-full`}>
-      <div className="flex flex-col gap-2">
-        <div className="flex gap-3 items-center justify-center mx-10">
+    <div role="search" className="w-full">
+      <div className="flex flex-col gap-2 border p-3 mx-7 my-2 rounded-md">
+        <div className="flex gap-3 items-center justify-center">
           <input
             aria-label="Search"
             value={searchTerm}
@@ -75,7 +75,7 @@ export default function SearchPanel({
             </button>
           </div>
         </div>
-        <div className="flex gap-4 items-center justify-center mx-10">
+        <div className="flex gap-4 items-center justify-center">
           <input
             aria-label="Replace"
             placeholder="Replace with"
