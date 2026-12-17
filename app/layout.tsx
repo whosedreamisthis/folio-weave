@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-import LeftSidebar from "@/components/left-sidebar/LeftSidebar";
-import { Suspense } from "react";
+
 import EditorProvider from "@/context/EditorContext";
 import Navbar from "@/components/navbar/Navbar";
 

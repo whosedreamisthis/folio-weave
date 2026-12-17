@@ -1,11 +1,11 @@
 import React from "react";
-import Searchbar from "../Searchbar";
+import Searchbar from "../../Searchbar";
 import SidebarManuscriptView from "./SidebarManuscriptView";
-import Structure from "../structure/Structure";
-import Plots from "../plots/Plots";
-import Places from "../places/Places";
-import Characters from "../characters/Characters";
-import Research from "../research/Research";
+import Structure from "../../structure/Structure";
+import Plots from "../../plots/Plots";
+import Places from "../../places/Places";
+import Characters from "../../characters/Characters";
+import Research from "../../research/Research";
 import { getProjectById } from "@/actions/project-actions";
 import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
 

@@ -1,4 +1,4 @@
-import LeftSidebarTitle from "../left-sidebar/LeftSidebarTitle";
+import LeftSidebarTitle from "../sidebars/left-sidebar/LeftSidebarTitle";
 
 export default function Plots() {
   return (
