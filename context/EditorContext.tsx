@@ -7,6 +7,8 @@ type EditorContextType = {
   setEditor: (editor: Editor | null) => void;
   isSearchPanelOpen: boolean;
   setIsSearchPanelOpen: (isOpen: boolean) => void;
+  fontSize: number;
+  setFontSize: (size: number) => void;
 };
 
 const EditorContext = createContext<EditorContextType>({
@@ -14,14 +16,24 @@ const EditorContext = createContext<EditorContextType>({
   setEditor: () => {},
   isSearchPanelOpen: false,
   setIsSearchPanelOpen: (isOpen: boolean) => {},
+  fontSize: 16,
+  setFontSize: (size: number) => {},
 });
 
 export default function EditorProvider({ children }: { children: ReactNode }) {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [isSearchPanelOpen, setIsSearchPanelOpen] = useState(false);
+  const [fontSize, setFontSize] = useState(16);
   return (
     <EditorContext.Provider
-      value={{ editor, setEditor, isSearchPanelOpen, setIsSearchPanelOpen }}
+      value={{
+        editor,
+        setEditor,
+        isSearchPanelOpen,
+        setIsSearchPanelOpen,
+        fontSize,
+        setFontSize,
+      }}
     >
       {children}
     </EditorContext.Provider>

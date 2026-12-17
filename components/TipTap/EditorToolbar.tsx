@@ -22,9 +22,6 @@ export default function EditorToolbar() {
     setIsThesaurusPanelOpen(false);
   }
 
-  useEffect(() => {
-    editor?.chain().focus().setFontSize("12px").run();
-  }, []);
   return (
     <div className="relative w-full shrink-0 border-b py-2">
       <div className="flex flex-col justify-center items-center gap-3">

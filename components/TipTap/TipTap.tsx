@@ -16,7 +16,7 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestTextRef = useRef(scene.text);
   const lastSavedRef = useRef(scene.text);
-  const { setEditor } = useManuscriptEditor();
+  const { setEditor, fontSize } = useManuscriptEditor();
   const prevSceneIdRef = useRef<string | number | null>(scene.id);
 
   const flushSave = async (html: string) => {
@@ -32,7 +32,7 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
       StarterKit,
       FindAndReplace.configure({ injectCSS: false }),
       TextStyle,
-      FontSize,
+      // FontSize,
     ],
     content: scene.text,
     // Don't render immediately on the server to avoid SSR issues
@@ -84,7 +84,17 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
 
   return (
     <EditorContext.Provider value={{ editor }}>
-      <EditorContent editor={editor} role="presentation" />
+      <div
+        style={
+          {
+            fontSize: `${fontSize}px`,
+            // fontSize: "50px",
+            "--editor-font-size": `${fontSize}px`,
+          } as React.CSSProperties
+        }
+      >
+        <EditorContent editor={editor} role="presentation" />
+      </div>
     </EditorContext.Provider>
   );
 };
