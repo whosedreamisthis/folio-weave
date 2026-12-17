@@ -6,7 +6,7 @@ import {
   getTargetWordRange,
   fetchSynonyms,
   type SynonymItem,
-} from "./thesaurus";
+} from "@/lib/thesaurus";
 
 function matchCase(replacement: string, original: string): string {
   if (!original) return replacement;
