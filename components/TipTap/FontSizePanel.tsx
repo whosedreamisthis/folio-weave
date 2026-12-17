@@ -16,7 +16,7 @@ export default function FontSizePanel({ editor }: { editor: Editor | null }) {
   return (
     <div className="sticky bg-white border px-2  rounded-md">
       <ul className="flex flex-col gap-1.5">
-        {fontSizes.map((size, index) => {
+        {fontSizes.map((fontSize, index) => {
           return (
             <li
               key={index}
@@ -28,12 +28,12 @@ export default function FontSizePanel({ editor }: { editor: Editor | null }) {
                 editor
                   ?.chain()
                   // .focus()
-                  .setFontSize(`${fontSizes[index].px}`)
+                  .setFontSize(`${fontSize.px}`)
 
                   .run();
               }}
             >
-              <p>{size.pt} pt</p>
+              <p>{fontSize.pt} pt</p>
               {currentFontSizeIndex === index && <Check size={14} />}
             </li>
           );
