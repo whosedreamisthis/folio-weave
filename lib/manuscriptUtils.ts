@@ -128,7 +128,7 @@ export const createNodeUrl = (
       throw new Error("invalid manuscript item type");
   }
   const url = `/projects/${projectId}/manuscript/${urlEnd}`;
-  console.log("URL ", url);
+
   return url;
 };
 

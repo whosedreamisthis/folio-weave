@@ -9,11 +9,17 @@ interface AddPartInput {
   title?: string;
 }
 
+interface UpdateTitleInput {
+  manuscriptId: number | undefined;
+  title: string;
+  itemType: "chapter" | "part" | "scene";
+  itemId: number;
+}
+
 export const addPartAction = async ({
   manuscriptId,
   title = "Untitled Part",
 }: AddPartInput) => {
-  console.log("here");
   if (!manuscriptId) {
     return { ok: false as const, error: "Missing manuscriptId" };
   }
@@ -56,8 +62,70 @@ export const addPartAction = async ({
         return { part, childrenIds: updatedManuscript.childrenIds };
       },
     );
-    console.log("ADDED NEW PART", result);
+
     return { ok: true, part: result.part, childrenIds: result.childrenIds };
+  } catch (error) {
+    console.error("Failed to add part:", error);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to add part",
+    };
+  }
+};
+
+export const updateTitleAction = async ({
+  manuscriptId,
+  title,
+  itemId,
+  itemType,
+}: UpdateTitleInput) => {
+  if (!manuscriptId) {
+    return { ok: false as const, error: "Missing manuscriptId" };
+  }
+  try {
+    const result = await prisma.$transaction(
+      async (tx: Prisma.TransactionClient) => {
+        const manuscript = await tx.manuscript.findUnique({
+          where: { id: manuscriptId },
+          select: { id: true, childrenIds: true },
+        });
+
+        if (!manuscript) {
+          throw new Error("Manuscript not found");
+        }
+        let item;
+
+        switch (itemType) {
+          case "part":
+            item = await tx.part.update({
+              where: { id: itemId },
+              data: { title },
+            });
+            break;
+          case "chapter":
+            item = await tx.chapter.update({
+              where: { id: itemId },
+              data: { title },
+            });
+            break;
+          case "scene":
+            item = await tx.scene.update({
+              where: { id: itemId },
+              data: { title },
+            });
+            break;
+        }
+        if (!item) {
+          throw new Error(`Failed to update ${itemType}`);
+        }
+
+        updateTag(`manuscript-${manuscript.id}`);
+
+        return { [itemType]: item };
+      },
+    );
+
+    return { ok: true, [itemType]: result.item };
   } catch (error) {
     console.error("Failed to add part:", error);
     return {

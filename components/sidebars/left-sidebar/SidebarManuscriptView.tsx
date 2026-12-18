@@ -30,7 +30,6 @@ export default function SidebarManuscriptView({
   const nodeRefs = useRef(new Map());
   const registerNodeRef = useCallback(
     (key: string) => (el: HTMLElement | null) => {
-      console.log("EL", el, "key", key);
       if (el) {
         nodeRefs.current.set(key, el);
       } else {
@@ -41,11 +40,10 @@ export default function SidebarManuscriptView({
   );
 
   useEffect(() => {
-    console.log("SCrolltokey", scrollToKey);
     if (!scrollToKey) return;
 
     const targetEl = nodeRefs.current.get(scrollToKey);
-    console.log("targetEl", targetEl);
+
     if (targetEl) {
       targetEl.scrollIntoView({
         behavior: "smooth",

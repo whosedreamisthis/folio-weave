@@ -58,7 +58,6 @@ export default function AddPartDropdownMenuItem() {
         const newKey = `part:${res.part.id}`;
         setActiveNode(newKey);
         setScrollToKey(newKey);
-        console.log("SET SCROLLTOKE", newKey);
       }
       router.refresh();
     });

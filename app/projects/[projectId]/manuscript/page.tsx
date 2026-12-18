@@ -11,7 +11,6 @@ async function ManuscriptLoader({
   const { projectId } = await params;
   const { manuscript, firstScene } =
     await getManuscriptWithFirstScene(projectId);
-  console.log("start q ", manuscript);
 
   return (
     <ManuscriptContent

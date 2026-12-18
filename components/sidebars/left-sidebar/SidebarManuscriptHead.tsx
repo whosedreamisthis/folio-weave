@@ -1,11 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import useManuscriptStore from "@/store/manuscriptStore";
 import { createNodeUrl } from "@/lib/manuscriptUtils";
 import { useManuscriptEditor } from "@/context/EditorContext";
+import { Input } from "@/components/ui/input";
+import { updateTitleAction } from "@/actions/manuscript-actions";
+import { Chapter, Part, Scene } from "@/types/manuscript";
 
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
@@ -31,18 +34,100 @@ export default function SidebarManuscriptHead({
   setActive,
   isActive,
 }: SidebarManuscriptHeadProps) {
-  const projectId = useManuscriptStore((state) => state.projectId);
+  const manuscript = useManuscriptStore((state) => state.manuscript);
+  const setManuscript = useManuscriptStore((state) => state.setManuscript);
 
+  const projectId = useManuscriptStore((state) => state.projectId);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [isHovering, setIsHovering] = useState<boolean>(false);
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [draftTitle, setDraftTitle] = useState<string>(title);
   const router = useRouter();
   const { setIsSearchPanelOpen } = useManuscriptEditor();
+  const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!editingKey) return;
+
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, [editingKey]);
+
+  function cancelEditing() {
+    setDraftTitle(title);
+    setEditingKey(null);
+  }
   function clickHandler() {
+    if (editingKey) return;
     const url = createNodeUrl(type, id, projectId);
     router.replace(url);
     setIsSearchPanelOpen(false);
-    console.log("SET IS SEARCH PANEL TO FALSE");
+
     if (setActive) setActive();
   }
+
+  function updateTitleHandler() {
+    const trimmed = draftTitle.trim();
+    const manuscriptId = manuscript?.id;
+    if (!manuscriptId) {
+      setEditingKey(null);
+      return;
+    }
+
+    if (!trimmed || trimmed === title) {
+      setDraftTitle(title);
+      setEditingKey(null);
+      return;
+    }
+
+    const keyMap = {
+      part: "parts",
+      chapter: "chapters",
+      scene: "scenes",
+    } as const;
+    const collectionKey = keyMap[type];
+    const previousTitle = manuscript[collectionKey][id]?.title ?? title;
+
+    const setStoreTitle = (nextTitle: string) => {
+      setManuscript((prev) => {
+        if (!prev) return prev;
+        const target = prev[collectionKey][id];
+        if (!target) return prev;
+
+        return {
+          ...prev,
+          [collectionKey]: {
+            ...prev[collectionKey],
+            [id]: {
+              ...target,
+              title: nextTitle,
+            },
+          },
+        };
+      });
+    };
+
+    // 1. Optimistically update store & close input immediately
+    setStoreTitle(trimmed);
+    setEditingKey(null);
+
+    // 2. Persist on server; roll back if it fails
+    startTransition(async () => {
+      const res = await updateTitleAction({
+        manuscriptId,
+        title: trimmed,
+        itemId: id,
+        itemType: type,
+      });
+
+      if (!res.ok) {
+        console.log(res.error);
+        setStoreTitle(previousTitle);
+        setDraftTitle(previousTitle);
+      }
+    });
+  }
+
   return (
     <div
       onClick={clickHandler}
@@ -73,7 +158,38 @@ export default function SidebarManuscriptHead({
           <Icon size={16} />
         )}
       </div>
-      <p> {title}</p>
+      {editingKey ? (
+        <input
+          ref={inputRef}
+          className="mr-2 bg-white text-black"
+          value={draftTitle}
+          onChange={(e) => setDraftTitle(e.target.value)}
+          // onClick={(e) => e.stopPropagation()}
+          onBlur={updateTitleHandler}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              cancelEditing();
+              return;
+            }
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              e.currentTarget.blur();
+            }
+          }}
+        />
+      ) : (
+        <p
+          onDoubleClick={(e) => {
+            e.stopPropagation();
+            // if (setActive) setActive();
+            const nodeKey = `${type}:${id}`;
+            setEditingKey(nodeKey);
+          }}
+        >
+          {draftTitle}
+        </p>
+      )}
     </div>
   );
 }
