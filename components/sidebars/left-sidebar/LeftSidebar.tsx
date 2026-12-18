@@ -7,15 +7,14 @@ import Places from "../../places/Places";
 import CharactersView from "../../characters/CharactersView";
 import Research from "../../research/Research";
 
-import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
+import { getProject } from "@/lib/manuscript-server";
 
 export default async function LeftSidebar({
   projectId,
 }: {
   projectId: string;
 }) {
-  const { manuscript, firstScene } =
-    await getManuscriptWithFirstScene(projectId);
+  const { manuscript, characters, firstScene } = await getProject(projectId);
 
   const leftAsideItems = [
     {
@@ -30,7 +29,10 @@ export default async function LeftSidebar({
     { title: "Structure", component: <Structure /> },
     { title: "Plots", component: <Plots /> },
     { title: "Places", component: <Places /> },
-    { title: "Characters", component: <CharactersView /> },
+    {
+      title: "Characters",
+      component: <CharactersView characters={characters} />,
+    },
     { title: "Research", component: <Research /> },
 
     // "Utilities",

@@ -1,6 +1,6 @@
 // app/projects/[projectId]/chapters/[chapterId]/page.tsx
 import { Suspense } from "react";
-import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
+import { getProject } from "@/lib/manuscript-server";
 import ManuscriptStoreSync from "@/components/manuscript/ManuscriptStoreSync";
 import PartContent from "@/components/manuscript/PartContent";
 
@@ -16,7 +16,7 @@ async function PartLoader({
     return <div className="p-4">Invalid part ID.</div>;
   }
 
-  const { manuscript } = await getManuscriptWithFirstScene(projectId);
+  const { manuscript } = await getProject(projectId);
 
   return (
     <>

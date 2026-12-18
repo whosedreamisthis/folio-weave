@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import type { Manuscript, ManuscriptChildKey } from "@/types/manuscript";
-
+import { CharactersByGroup } from "@/types/character";
 export async function getProjects() {
   return prisma.project.findMany({
     orderBy: { updatedAt: "desc" },
@@ -27,6 +27,7 @@ export async function getProjectById(projectId: string) {
           scenes: true,
         },
       },
+      characters: true,
     },
   });
 
@@ -71,9 +72,19 @@ export async function getProjectById(projectId: string) {
       }
     : null;
 
+  const characters: CharactersByGroup = {
+    main: [],
+    support: [],
+  };
+
+  for (const character of project.characters) {
+    characters[character.group].push(character);
+  }
+
   return {
     ...project,
     manuscript,
+    characters,
   };
 }
 

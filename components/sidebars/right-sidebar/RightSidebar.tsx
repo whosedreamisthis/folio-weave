@@ -7,15 +7,14 @@ import Places from "../../places/Places";
 import Characters from "../../characters/CharactersView";
 import Research from "../../research/Research";
 
-import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
+import { getProject } from "@/lib/manuscript-server";
 
 export default async function RightSidebar({
   projectId,
 }: {
   projectId: string;
 }) {
-  const { manuscript, firstScene } =
-    await getManuscriptWithFirstScene(projectId);
+  const { manuscript, firstScene } = await getProject(projectId);
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto">

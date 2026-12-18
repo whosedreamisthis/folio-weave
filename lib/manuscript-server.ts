@@ -1,33 +1,48 @@
 // lib/manuscript-server.ts
 import "server-only";
 import { cache } from "react";
-import { cacheLife, cacheTag, updateTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { findFirstScene, toManuscriptMap } from "@/lib/manuscriptUtils";
+import type { CharactersByGroup } from "@/types/character";
 
-export const getManuscriptWithFirstScene = cache(async (projectId: string) => {
+export const getProject = cache(async (projectId: string) => {
   "use cache";
   cacheLife("hours");
+
   if (!projectId) {
-    return { manuscript: null, firstScene: null };
+    return { manuscript: null, firstScene: null, characters: emptyCharacters };
   }
 
-  const raw = await prisma.manuscript.findUnique({
-    where: { projectId },
-    include: {
-      parts: true,
-      chapters: true,
-      scenes: true,
-    },
-  });
+  cacheTag(`characters-${projectId}`);
+
+  const [raw, rawCharacters] = await Promise.all([
+    prisma.manuscript.findUnique({
+      where: { projectId },
+      include: {
+        parts: true,
+        chapters: true,
+        scenes: true,
+      },
+    }),
+    prisma.character.findMany({
+      where: { projectId },
+    }),
+  ]);
+
+  const characters = {};
+  for (const character of rawCharacters) {
+    characters[character.id] = character;
+  }
 
   if (!raw) {
-    return { manuscript: null, firstScene: null };
+    return { manuscript: null, firstScene: null, characters };
   }
+
+  cacheTag(`manuscript-${raw.id}`);
 
   const manuscript = toManuscriptMap(raw);
   const firstScene = findFirstScene(manuscript, manuscript);
-  cacheTag(`manuscript-${manuscript.id}`);
 
-  return { manuscript, firstScene };
+  return { manuscript, firstScene, characters };
 });

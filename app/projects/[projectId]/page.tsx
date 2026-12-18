@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import ProjectContent from "@/components/manuscript/ProjectContent";
 
-import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
+import { getProject } from "@/lib/manuscript-server";
 
 async function ProjectLoader({
   params,
@@ -10,8 +10,7 @@ async function ProjectLoader({
   params: Promise<{ projectId: string }>;
 }) {
   const { projectId } = await params;
-  const { manuscript, firstScene } =
-    await getManuscriptWithFirstScene(projectId);
+  const { manuscript, firstScene } = await getProject(projectId);
 
   return (
     <ProjectContent
