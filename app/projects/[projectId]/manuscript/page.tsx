@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import ManuscriptContent from "@/components/manuscript/ManuscriptContent";
-import { getProjectById } from "../../../../actions/project-actions";
+
 import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
 
 async function ManuscriptLoader({
@@ -11,6 +11,7 @@ async function ManuscriptLoader({
   const { projectId } = await params;
   const { manuscript, firstScene } =
     await getManuscriptWithFirstScene(projectId);
+  console.log("start q ", manuscript);
 
   return (
     <ManuscriptContent

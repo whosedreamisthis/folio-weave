@@ -6,7 +6,7 @@ import Plots from "../../plots/Plots";
 import Places from "../../places/Places";
 import Characters from "../../characters/Characters";
 import Research from "../../research/Research";
-import { getProjectById } from "@/actions/project-actions";
+
 import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
 
 export default async function LeftSidebar({

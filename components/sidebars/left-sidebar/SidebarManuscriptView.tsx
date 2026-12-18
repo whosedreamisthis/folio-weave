@@ -1,5 +1,11 @@
 "use client";
-import { type ReactNode, useEffect, useState } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+} from "react";
 import { Manuscript, Chapter, Part, Scene } from "@/types/manuscript";
 import { isManuscript, isChapter, isPart } from "@/lib/manuscriptUtils";
 import LeftSidebarTitle from "./LeftSidebarTitle";
@@ -18,6 +24,36 @@ export default function SidebarManuscriptView({
   const setActiveNode = useManuscriptStore((state) => state.setActiveNode);
   const expandedKeys = useManuscriptStore((state) => state.expandedKeys);
   const setExpandedKeys = useManuscriptStore((state) => state.setExpandedKeys);
+  const scrollToKey = useManuscriptStore((state) => state.scrollToKey);
+  const setScrollToKey = useManuscriptStore((state) => state.setScrollToKey);
+
+  const nodeRefs = useRef(new Map());
+  const registerNodeRef = useCallback(
+    (key: string) => (el: HTMLElement | null) => {
+      console.log("EL", el, "key", key);
+      if (el) {
+        nodeRefs.current.set(key, el);
+      } else {
+        nodeRefs.current.delete(key);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    console.log("SCrolltokey", scrollToKey);
+    if (!scrollToKey) return;
+
+    const targetEl = nodeRefs.current.get(scrollToKey);
+    console.log("targetEl", targetEl);
+    if (targetEl) {
+      targetEl.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+      setScrollToKey(null);
+    }
+  }, [scrollToKey, setScrollToKey, manuscript]);
 
   const toggleExpanded = (key: string) => {
     setExpandedKeys((prev) => {
@@ -73,7 +109,7 @@ export default function SidebarManuscriptView({
               const part = manuscript.parts[id];
               if (!part) return null;
               return (
-                <li key={childId}>
+                <li key={childId} ref={registerNodeRef(childId)}>
                   <div>
                     <SidebarManuscriptHead
                       icon={Layers}
@@ -100,7 +136,7 @@ export default function SidebarManuscriptView({
             if (!chapter) return null;
 
             return (
-              <li key={childId}>
+              <li key={childId} ref={registerNodeRef(childId)}>
                 <div>
                   <SidebarManuscriptHead
                     icon={Bookmark}
@@ -134,7 +170,7 @@ export default function SidebarManuscriptView({
             const nodeKey = `chapter:${chapterId}`;
             const isExpanded = expandedKeys.has(nodeKey);
             return (
-              <li key={chapterId}>
+              <li key={chapterId} ref={registerNodeRef(nodeKey)}>
                 <div>
                   <SidebarManuscriptHead
                     icon={Bookmark}
@@ -166,7 +202,7 @@ export default function SidebarManuscriptView({
             const nodeKey = `scene:${sceneId}`;
 
             return (
-              <li key={sceneId}>
+              <li key={sceneId} ref={registerNodeRef(nodeKey)}>
                 <SidebarManuscriptHead
                   icon={ScrollText}
                   title={scene.title}

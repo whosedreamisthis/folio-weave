@@ -8,20 +8,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  ChevronsDownUp,
-  ChevronsUpDown,
-  Download,
-  Ellipsis,
-  Plus,
-} from "lucide-react";
+import { Download, Ellipsis, Plus } from "lucide-react";
 
 import React, { useState } from "react";
 import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
-import ExpandAllDropDownMenu from "./ExpandAllDropdownMenu";
-import ExpandAllDropdownMenu from "./ExpandAllDropdownMenu";
+import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
+import AddPartDropdownMenuItem from "./AddPartDropdownMenuItem";
 
-export default function ManuscriptDropDownMenu() {
+export default function ManuscriptDropdownMenu() {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="group shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -39,12 +33,7 @@ export default function ManuscriptDropDownMenu() {
         />
         <DropdownMenuContent className="w-40">
           <DropdownMenuGroup>
-            <DropdownMenuItem>
-              <div className="flex gap-1 justify-start items-center">
-                <Plus />
-                <p>Add Part</p>
-              </div>
-            </DropdownMenuItem>
+            <AddPartDropdownMenuItem />
             <DropdownMenuItem>
               <div className="flex gap-1 justify-start items-center">
                 <Plus />
@@ -58,7 +47,7 @@ export default function ManuscriptDropDownMenu() {
               </div>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <ExpandAllDropdownMenu />
+            <ExpandAllDropdownMenuItem />
 
             <CollapseAllDropdownMenuItem />
           </DropdownMenuGroup>

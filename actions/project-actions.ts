@@ -44,7 +44,7 @@ export async function getProjectById(projectId: string) {
               title: part.title,
               chapterIds: part.chapterIds,
             },
-          ])
+          ]),
         ),
         chapters: Object.fromEntries(
           project.manuscript.chapters.map((chapter) => [
@@ -54,7 +54,7 @@ export async function getProjectById(projectId: string) {
               title: chapter.title,
               sceneIds: chapter.sceneIds,
             },
-          ])
+          ]),
         ),
         scenes: Object.fromEntries(
           project.manuscript.scenes.map((scene) => [
@@ -66,7 +66,7 @@ export async function getProjectById(projectId: string) {
               summary: scene.summary ?? undefined,
               status: scene.status,
             },
-          ])
+          ]),
         ),
       }
     : null;

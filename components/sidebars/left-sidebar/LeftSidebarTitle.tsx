@@ -1,5 +1,5 @@
 "use client";
-import ManuscriptDropDownMenu from "@/components/manuscript/drop-down-menus/ManuscriptDropDownMenu";
+import ManuscriptDropdownMenu from "@/components/manuscript/drop-down-menus/ManuscriptDropdownMenu";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
@@ -23,7 +23,7 @@ export default function LeftSidebarTitle({
         <h2 className="font-semibold">{title}</h2>
       </div>
 
-      <ManuscriptDropDownMenu />
+      <ManuscriptDropdownMenu />
     </div>
   );
 }
