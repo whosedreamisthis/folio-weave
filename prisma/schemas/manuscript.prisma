@@ -4,13 +4,7 @@ enum SceneStatus {
   final
 }
 
-model Project {
-  id         String      @id @default(cuid())
-  title      String
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
-  manuscript Manuscript?
-}
+
 
 model Manuscript {
   id          Int       @id @default(autoincrement())

@@ -1,0 +1,39 @@
+enum CharacterGroup {
+  main
+  support
+}
+
+enum Gender {
+    any
+    female
+    male
+    transWoman
+    transMan
+    genderFluid
+    nonBinary
+    genderless
+}
+
+
+model Character {
+  id          Int       @id @default(autoincrement())
+  projectId   String    
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name String @default("")
+  gender Gender @default(any)
+  age Int  @default(0)
+  location String @default("")
+  group CharacterGroup @default(main)
+  role String @default("")
+  occupation String @default("")
+  goal String @default("")
+  appearance String @default("")
+  personality String @default("")
+  habits String @default("")
+  background String @default("")
+  internalConflicts String @default("")
+  externalConflicts String @default("")
+
+  @@unique([projectId, name])
+}
+
