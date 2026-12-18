@@ -4,7 +4,7 @@ import SidebarManuscriptView from "./SidebarManuscriptView";
 import Structure from "../../structure/Structure";
 import Plots from "../../plots/Plots";
 import Places from "../../places/Places";
-import Characters from "../../characters/Characters";
+import CharactersView from "../../characters/CharactersView";
 import Research from "../../research/Research";
 
 import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
@@ -30,13 +30,13 @@ export default async function LeftSidebar({
     { title: "Structure", component: <Structure /> },
     { title: "Plots", component: <Plots /> },
     { title: "Places", component: <Places /> },
-    { title: "Characters", component: <Characters /> },
+    { title: "Characters", component: <CharactersView /> },
     { title: "Research", component: <Research /> },
 
     // "Utilities",
   ];
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto">
+    <div className="flex-1 min-h-0 overflow-y-auto mb-20">
       <div className="w-[300px] bg-secondary/50 flex flex-col gap-3">
         <Searchbar />
         <ul className="flex flex-col m-5 gap-4">

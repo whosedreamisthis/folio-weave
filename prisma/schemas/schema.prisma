@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Like {
+  id        String   @id
+  userId    String
+  recipeId  String
+  createdAt DateTime @default(now())
+  Recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+}
+
+model Recipe {
+  id           String        @id
+  title        String
+  description  String
+  author       String
+  authorId     String
+  prepTime     Int
+  cookTime     Int
+  image        String        @default("/placeholder-recipe.jpg")
+  categories   String[]
+  ingredients  Json
+  instructions String[]
+  createdAt    DateTime      @default(now())
+  Like         Like[]
+  SavedRecipe  SavedRecipe[]
+}
+
+model SavedRecipe {
+  id        String   @id
+  userId    String
+  recipeId  String
+  createdAt DateTime @default(now())
+  Recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+}
+
+
+
+
+
+
+

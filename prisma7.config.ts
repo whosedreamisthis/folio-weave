@@ -11,7 +11,7 @@ for (const file of [".env.local", ".env"]) {
 }
 
 export default defineConfig({
-  schema: "prisma/schema.prisma",
+  schema: "prisma/schemas",
   migrations: {
     path: "prisma/migrations",
     seed: "jiti prisma/seed.ts",

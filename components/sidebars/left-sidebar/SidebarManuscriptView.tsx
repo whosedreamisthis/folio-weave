@@ -26,6 +26,7 @@ export default function SidebarManuscriptView({
   const setExpandedKeys = useManuscriptStore((state) => state.setExpandedKeys);
   const scrollToKey = useManuscriptStore((state) => state.scrollToKey);
   const setScrollToKey = useManuscriptStore((state) => state.setScrollToKey);
+  const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(true);
 
   const nodeRefs = useRef(new Map());
   const registerNodeRef = useCallback(
@@ -64,7 +65,6 @@ export default function SidebarManuscriptView({
       return next;
     });
   };
-  const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(true);
 
   useEffect(() => {
     async function setup() {

@@ -4,7 +4,7 @@ import Searchbar from "../Searchbar";
 import Structure from "../../structure/Structure";
 import Plots from "../../plots/Plots";
 import Places from "../../places/Places";
-import Characters from "../../characters/Characters";
+import Characters from "../../characters/CharactersView";
 import Research from "../../research/Research";
 
 import { getManuscriptWithFirstScene } from "@/lib/manuscript-server";
