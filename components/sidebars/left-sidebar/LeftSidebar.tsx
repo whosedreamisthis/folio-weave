@@ -1,5 +1,5 @@
 import React from "react";
-import Searchbar from "../../Searchbar";
+import Searchbar from "../Searchbar";
 import SidebarManuscriptView from "./SidebarManuscriptView";
 import Structure from "../../structure/Structure";
 import Plots from "../../plots/Plots";
