@@ -13,7 +13,6 @@ export default function LeftSidebarTitle({
   isExpanded,
   setIsExpanded,
 }: LeftSidebarTitleProps) {
-  console.log("LeftSidebarTitle", title, isExpanded);
   return (
     <div
       className="flex items-center justify-between gap-3 cursor-pointer"

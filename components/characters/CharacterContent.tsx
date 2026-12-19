@@ -4,6 +4,16 @@ import React, { useTransition } from "react";
 import CharacterInput from "./CharacterInput";
 import { updateCharacter } from "@/actions/character-actions";
 import CharacterTextArea from "./CharacterTextArea";
+import { CharacterSelect } from "./CharacterSelect";
+import { genderOptions } from "@/lib/character-enums";
+
+import type { CharacterGroup, Gender } from "@/generated/schema/enums";
+
+type CharacterEnumFieldMap = {
+  group: CharacterGroup;
+  gender: Gender;
+};
+type CharacterEnumField = keyof CharacterEnumFieldMap;
 
 export default function CharacterContent({
   character,
@@ -16,6 +26,19 @@ export default function CharacterContent({
       await updateCharacter(character.id, { [type]: text });
     });
   };
+
+  const enumUpdateHandler = <K extends CharacterEnumField>(
+    field: K,
+    value: CharacterEnumFieldMap[K],
+  ) => {
+    startTransition(async () => {
+      const patch: Pick<CharacterEnumFieldMap, K> = {
+        [field]: value,
+      } as Pick<CharacterEnumFieldMap, K>;
+
+      await updateCharacter(character.id, patch);
+    });
+  };
   return (
     <div className="my-3 mx-10 flex flex-col gap-4">
       <CharacterInput
@@ -24,6 +47,11 @@ export default function CharacterContent({
         onUpdate={(text) => {
           textUpdateHandler(text, "name");
         }}
+      />
+      <CharacterSelect
+        options={genderOptions}
+        label="Gender"
+        onUpdate={(value) => enumUpdateHandler("gender", value)}
       />
       <CharacterInput
         label="Age"

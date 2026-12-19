@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import CharacterContent from "@/components/characters/CharacterContent";
 
 import { getProject } from "@/lib/manuscript-server";
+import CharacterStoreSync from "@/components/characters/CharacterStoreSync";
 
 async function CharacterLoader({
   params,
@@ -12,16 +13,16 @@ async function CharacterLoader({
   const { characters } = await getProject(projectId);
 
   return (
-    <CharacterContent
-      character={characters[characterId]}
-      projectId={projectId}
-    />
+    <>
+      <CharacterStoreSync characters={characters} projectId={projectId} />
+      <CharacterContent character={characters[characterId]} />
+    </>
   );
 }
 export default async function CharacterPage({
   params,
 }: {
-  params: Promise<{ characterId: string }>;
+  params: Promise<{ characterId: number; projectId: string }>;
 }) {
   return (
     <Suspense fallback="Loading manuscript...">

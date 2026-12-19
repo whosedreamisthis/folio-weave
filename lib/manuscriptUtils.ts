@@ -113,30 +113,24 @@ export const createNodeUrl = (
   id: number,
   projectId: string,
 ) => {
-  let urlEnd = "";
-  let url = "";
-  switch (type) {
-    case "chapter":
-      urlEnd = `/chapter/${id}`;
-      url = `/projects/${projectId}/manuscript/${urlEnd}`;
-      break;
-    case "part":
-      urlEnd = `/part/${id}`;
-      url = `/projects/${projectId}/manuscript/${urlEnd}`;
-      break;
-    case "scene":
-      urlEnd = `/scene/${id}`;
-      url = `/projects/${projectId}/manuscript/${urlEnd}`;
-      break;
-    case "character":
-      urlEnd = `/character/${id}`;
-      url = `/projects/${projectId}/${urlEnd}`;
-      break;
-    default:
-      throw new Error("invalid manuscript item type");
+  if (!projectId) {
+    throw new Error(
+      `createNodeUrl requires a non-empty projectId for ${type}:${id}`,
+    );
   }
 
-  return url;
+  switch (type) {
+    case "part":
+    case "chapter":
+    case "scene":
+      return `/projects/${projectId}/manuscript/${type}/${id}`;
+    case "character":
+      return `/projects/${projectId}/character/${id}`;
+    default: {
+      const _exhaustive: never = type;
+      throw new Error(`Invalid manuscript item type: ${_exhaustive}`);
+    }
+  }
 };
 
 export function parseChildKey(key: string) {

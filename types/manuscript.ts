@@ -1,4 +1,4 @@
-export type SceneStatus = "draft" | "revised" | "final";
+import type SceneStatus from "@/lib/character-enums";
 export type Scene = {
   id: number;
   title: string;

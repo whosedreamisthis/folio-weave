@@ -1,4 +1,3 @@
-// app/projects/[projectId]/chapters/[chapterId]/page.tsx
 import { Suspense } from "react";
 import { getProject } from "@/lib/manuscript-server";
 import ManuscriptStoreSync from "@/components/manuscript/ManuscriptStoreSync";

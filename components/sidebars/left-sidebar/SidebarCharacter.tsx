@@ -21,7 +21,7 @@ export default function SidebarCharacter({ name, id }: SidebarCharacterProps) {
   const handleClick = () => {
     setActiveNode(`character:${id}`);
     const url = createNodeUrl("character", id, projectId);
-    router.replace(url);
+    router.push(url);
   };
   return (
     <li>

@@ -9,7 +9,7 @@
 //   | "genderFluid"
 //   | "nonBinary"
 //   | "genderless";
-import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
+import type { CharacterGroup, Gender } from "@/lib/character-enums";
 
 export type Character = {
   id: number;
