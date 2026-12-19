@@ -26,7 +26,7 @@ export default function SidebarManuscriptView({
   const setExpandedKeys = useManuscriptStore((state) => state.setExpandedKeys);
   const scrollToKey = useManuscriptStore((state) => state.scrollToKey);
   const setScrollToKey = useManuscriptStore((state) => state.setScrollToKey);
-  const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(true);
+  const [manuscriptExpanded, setManuscriptExpanded] = useState<boolean>(false);
 
   const nodeRefs = useRef(new Map());
   const registerNodeRef = useCallback(

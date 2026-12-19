@@ -1,11 +1,13 @@
 "use client";
 import { useCallback, useMemo, useState } from "react";
-import LeftSidebarTitle from "../sidebars/left-sidebar/LeftSidebarTitle";
+import LeftSidebarTitle from "./LeftSidebarTitle";
 import { Character } from "@/types/character";
 import { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
-import { User, Users } from "lucide-react";
+import { Users } from "lucide-react";
+import useManuscriptStore from "@/store/manuscriptStore";
+import SidebarCharacter from "./SidebarCharacter";
 
-export default function CharactersView({
+export default function SidebarCharactersView({
   characters,
 }: {
   characters: Record<number, Character>;
@@ -33,35 +35,33 @@ export default function CharactersView({
         isExpanded={charactersExpanded}
       />
       <div className="text-slate-900">
-        <div className="flex flex-col gap-2 mb-5">
-          <div className="flex gap-2">
+        <div className="flex flex-col ">
+          <div className="flex gap-2 mb-1">
             <Users size={16} />
             <span className="text-sm">Main Characters</span>
           </div>
           <ul className="ml-6">
             {mainCharacters.map((character: Character) => (
-              <li key={character.id}>
-                <div className="flex items-center text-sm gap-2">
-                  <User size={16} />
-                  {character.name}
-                </div>
-              </li>
+              <SidebarCharacter
+                key={character.id}
+                name={character.name}
+                id={character.id}
+              />
             ))}
           </ul>
         </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex gap-2">
+        <div className="flex flex-col">
+          <div className="flex gap-2 mb-1">
             <Users size={16} />
             <span className="text-sm">Supporting Characters</span>
           </div>
-          <ul className="ml-6 flex flex-col gap-2">
+          <ul className="ml-6 flex flex-col">
             {supportingCharacters.map((character: Character) => (
-              <li key={character.id}>
-                <div className="flex items-center text-sm gap-2">
-                  <User size={16} />
-                  {character.name}
-                </div>
-              </li>
+              <SidebarCharacter
+                key={character.id}
+                name={character.name}
+                id={character.id}
+              />
             ))}
           </ul>
         </div>

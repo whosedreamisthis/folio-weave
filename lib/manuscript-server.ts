@@ -4,7 +4,7 @@ import { cache } from "react";
 import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { findFirstScene, toManuscriptMap } from "@/lib/manuscriptUtils";
-import type { CharactersByGroup } from "@/types/character";
+import type { Character, CharactersByGroup } from "@/types/character";
 
 export const getProject = cache(async (projectId: string) => {
   "use cache";
@@ -30,7 +30,7 @@ export const getProject = cache(async (projectId: string) => {
     }),
   ]);
 
-  const characters = {};
+  const characters: Record<number, Character> = {};
   for (const character of rawCharacters) {
     characters[character.id] = character;
   }

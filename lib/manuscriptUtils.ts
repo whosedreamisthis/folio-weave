@@ -109,25 +109,32 @@ export function findFirstScene(
 }
 
 export const createNodeUrl = (
-  type: "part" | "chapter" | "scene",
+  type: "part" | "chapter" | "scene" | "character",
   id: number,
   projectId: string,
 ) => {
   let urlEnd = "";
+  let url = "";
   switch (type) {
     case "chapter":
       urlEnd = `/chapter/${id}`;
+      url = `/projects/${projectId}/manuscript/${urlEnd}`;
       break;
     case "part":
       urlEnd = `/part/${id}`;
+      url = `/projects/${projectId}/manuscript/${urlEnd}`;
       break;
     case "scene":
       urlEnd = `/scene/${id}`;
+      url = `/projects/${projectId}/manuscript/${urlEnd}`;
+      break;
+    case "character":
+      urlEnd = `/character/${id}`;
+      url = `/projects/${projectId}/${urlEnd}`;
       break;
     default:
       throw new Error("invalid manuscript item type");
   }
-  const url = `/projects/${projectId}/manuscript/${urlEnd}`;
 
   return url;
 };

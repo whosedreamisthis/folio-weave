@@ -1,0 +1,111 @@
+"use client";
+import { Character } from "@/types/character";
+import React, { useTransition } from "react";
+import CharacterInput from "./CharacterInput";
+import { updateCharacter } from "@/actions/character-actions";
+import CharacterTextArea from "./CharacterTextArea";
+
+export default function CharacterContent({
+  character,
+}: {
+  character: Character;
+}) {
+  const [isPending, startTransition] = useTransition();
+  const textUpdateHandler = (text: string, type: string) => {
+    startTransition(async () => {
+      await updateCharacter(character.id, { [type]: text });
+    });
+  };
+  return (
+    <div className="my-3 mx-10 flex flex-col gap-4">
+      <CharacterInput
+        label="Name"
+        text={character.name}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "name");
+        }}
+      />
+      <CharacterInput
+        label="Age"
+        type="number"
+        text={String(character.age ?? "")}
+        onUpdate={(val) => {
+          const parsed = val.trim() === "" ? 0 : Number(val);
+          if (!Number.isNaN(parsed)) {
+            updateCharacter(character.id, { age: parsed });
+          }
+        }}
+      />
+      <CharacterInput
+        label="Location"
+        text={character.location}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "location");
+        }}
+      />
+      <CharacterInput
+        label="Role"
+        text={character.role}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "role");
+        }}
+      />
+      <CharacterInput
+        label="Occupation"
+        text={character.occupation}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "occupation");
+        }}
+      />
+      <CharacterTextArea
+        label="Goal"
+        text={character.goal}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "goal");
+        }}
+      />
+      <CharacterTextArea
+        label="Appearance"
+        text={character.appearance}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "appearance");
+        }}
+      />
+      <CharacterTextArea
+        label="Personality"
+        text={character.personality}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "personality");
+        }}
+      />
+      <CharacterTextArea
+        label="Habits"
+        text={character.habits}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "habits");
+        }}
+      />
+      <CharacterTextArea
+        label="Background"
+        text={character.background}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "background");
+        }}
+      />
+      <CharacterTextArea
+        label="Internal conflicts"
+        text={character.internalConflicts}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "internalConflicts");
+        }}
+      />
+      <CharacterTextArea
+        label="External conflicts"
+        text={character.externalConflicts}
+        onUpdate={(text) => {
+          textUpdateHandler(text, "externalConflicts");
+        }}
+      />
+    </div>
+  );
+}

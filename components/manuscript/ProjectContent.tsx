@@ -44,10 +44,13 @@ export default function ProjectContent({
     if (activeNode) {
       const [kind, id] = activeNode.split(":");
       const url = createNodeUrl(
-        kind as "part" | "chapter" | "scene",
+        kind as "part" | "chapter" | "scene" | "character",
         Number(id),
         projectId,
       );
+      console.log("kind", kind, "id", id);
+
+      console.log("url", url);
       router.replace(url);
     }
   }, [firstScene, activeNode, setActiveNode, manuscript, projectId, router]);

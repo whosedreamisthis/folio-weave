@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ManuscriptContent from "@/components/manuscript/ManuscriptContent";
+import CharacterContent from "@/components/characters/CharacterContent";
 
 import { getProject } from "@/lib/manuscript-server";
 
@@ -13,8 +13,7 @@ async function CharacterLoader({
 
   return (
     <CharacterContent
-      character={characters}
-      firstScene={firstScene}
+      character={characters[characterId]}
       projectId={projectId}
     />
   );

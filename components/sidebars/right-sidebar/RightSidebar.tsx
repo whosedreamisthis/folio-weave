@@ -4,7 +4,7 @@ import Searchbar from "../Searchbar";
 import Structure from "../../structure/Structure";
 import Plots from "../../plots/Plots";
 import Places from "../../places/Places";
-import Characters from "../../characters/CharactersView";
+import Characters from "../left-sidebar/SidebarCharactersView";
 import Research from "../../research/Research";
 
 import { getProject } from "@/lib/manuscript-server";

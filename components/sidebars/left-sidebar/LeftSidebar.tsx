@@ -4,7 +4,7 @@ import SidebarManuscriptView from "./SidebarManuscriptView";
 import Structure from "../../structure/Structure";
 import Plots from "../../plots/Plots";
 import Places from "../../places/Places";
-import CharactersView from "../../characters/CharactersView";
+import SidebarCharactersView from "./SidebarCharactersView";
 import Research from "../../research/Research";
 
 import { getProject } from "@/lib/manuscript-server";
@@ -31,7 +31,7 @@ export default async function LeftSidebar({
     { title: "Places", component: <Places /> },
     {
       title: "Characters",
-      component: <CharactersView characters={characters} />,
+      component: <SidebarCharactersView characters={characters} />,
     },
     { title: "Research", component: <Research /> },
 
