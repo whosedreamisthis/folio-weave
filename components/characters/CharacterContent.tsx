@@ -5,7 +5,7 @@ import CharacterInput from "./CharacterInput";
 import { updateCharacter } from "@/actions/character-actions";
 import CharacterTextArea from "./CharacterTextArea";
 import { CharacterSelect } from "./CharacterSelect";
-import { genderOptions } from "@/lib/character-enums";
+import { genderOptions, characterGroupOptions } from "@/lib/character-enums";
 
 import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
 
@@ -41,39 +41,51 @@ export default function CharacterContent({
   };
   return (
     <div className="my-3 mx-10 flex flex-col gap-4">
-      <CharacterInput
-        label="Name"
-        text={character.name}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "name");
-        }}
-      />
-      <CharacterSelect
-        options={genderOptions}
-        label="Gender"
-        defaultValue={character.gender}
-        onUpdate={(value) => {
-          if (value !== null) enumUpdateHandler("gender", value);
-        }}
-      />
-      <CharacterInput
-        label="Age"
-        type="number"
-        text={String(character.age ?? "")}
-        onUpdate={(val) => {
-          const parsed = val.trim() === "" ? 0 : Number(val);
-          if (!Number.isNaN(parsed)) {
-            updateCharacter(character.id, { age: parsed });
-          }
-        }}
-      />
-      <CharacterInput
-        label="Location"
-        text={character.location}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "location");
-        }}
-      />
+      <div className="flex flex-col sm:flex-row gap-4 items-start justify-start">
+        <CharacterInput
+          label="Name"
+          text={character.name}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "name");
+          }}
+        />
+        <CharacterSelect
+          options={genderOptions}
+          label="Gender"
+          defaultValue={character.gender}
+          onUpdate={(value) => {
+            if (value !== null) enumUpdateHandler("gender", value);
+          }}
+        />
+      </div>
+      <div className="flex flex-col sm:flex-row gap-5 justify-between">
+        <CharacterInput
+          label="Age"
+          type="number"
+          text={String(character.age ?? "")}
+          onUpdate={(val) => {
+            const parsed = val.trim() === "" ? 0 : Number(val);
+            if (!Number.isNaN(parsed)) {
+              updateCharacter(character.id, { age: parsed });
+            }
+          }}
+        />
+        <CharacterInput
+          label="Location"
+          text={character.location}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "location");
+          }}
+        />
+        <CharacterSelect
+          options={characterGroupOptions}
+          label="Group"
+          defaultValue={character.group}
+          onUpdate={(value) => {
+            if (value !== null) enumUpdateHandler("group", value);
+          }}
+        />
+      </div>
       <CharacterInput
         label="Role"
         text={character.role}

@@ -15,7 +15,7 @@ export default function CharacterInput({
 }: CharacterInputProps) {
   const [input, setInput] = useState(text);
   return (
-    <div className="flex flex-col text-sm">
+    <div className="w-full flex flex-col text-sm">
       <label>{label}</label>
       <input
         type={type}

@@ -35,7 +35,7 @@ export function CharacterSelect<T extends string>({
   const [value, setValue] = useState<T | null>(defaultValue);
 
   return (
-    <div className="text-sm">
+    <div className="w-full text-sm">
       <label>{label}</label>
       <Select
         items={options}
@@ -46,7 +46,7 @@ export function CharacterSelect<T extends string>({
           onUpdate(nextValue);
         }}
       >
-        <SelectTrigger className="w-full max-w-48 border-slate-900">
+        <SelectTrigger className="w-full min-w-40 max-w-full border-slate-900 p-4.5">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
