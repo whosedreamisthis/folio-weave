@@ -12,7 +12,9 @@ type ScrollToKeyUpdater =
   | string
   | null
   | ((prev: string | null) => string | null);
-type CharactersUpdater = Character[] | ((prev: Character[]) => Character[]);
+type CharactersUpdater =
+  | Record<number, Character>
+  | ((prev: Record<number, Character>) => Record<number, Character>);
 
 interface ManuscriptState {
   activeNode: string;
@@ -23,8 +25,8 @@ interface ManuscriptState {
   setProjectId: (id: string) => void;
   manuscript: Manuscript | null;
   setManuscript: (m: ManuscriptUpdater) => void;
-  characters: Character[];
-  setCharacters: (c: Character[]) => void;
+  characters: Record<number, Character>;
+  setCharacters: (c: CharactersUpdater) => void;
   expandedKeys: Set<string>;
   setExpandedKeys: (keys: ExpandedKeysUpdater) => void;
 }
@@ -46,7 +48,7 @@ const useManuscriptStore = create<ManuscriptState>()(
         set((state) => ({
           manuscript: typeof m === "function" ? m(state.manuscript) : m,
         })),
-      characters: [],
+      characters: {},
       setCharacters: (c) =>
         set((state) => ({
           characters: typeof c === "function" ? c(state.characters) : c,

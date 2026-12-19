@@ -1,4 +1,4 @@
-import type SceneStatus from "@/lib/character-enums";
+import type { SceneStatus } from "@/lib/manuscript-enums";
 export type Scene = {
   id: number;
   title: string;

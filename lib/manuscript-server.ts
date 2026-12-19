@@ -11,7 +11,7 @@ export const getProject = cache(async (projectId: string) => {
   cacheLife("hours");
 
   if (!projectId) {
-    return { manuscript: null, firstScene: null, characters: emptyCharacters };
+    return { manuscript: null, firstScene: null, characters: {} };
   }
 
   cacheTag(`characters-${projectId}`);

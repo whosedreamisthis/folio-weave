@@ -9,11 +9,16 @@ import {
 } from "@/components/ui/select";
 import { useState } from "react";
 
-type CharacterSelectProps = {
-  options: Array<{ value: string; label: string }>;
+type SelectOption<T extends string> = {
+  value: T;
   label: string;
-  defaultValue: string;
-  onUpdate: (value: string | null) => void;
+};
+
+type CharacterSelectProps<T extends string> = {
+  options: SelectOption<T>[];
+  label: string;
+  defaultValue: T;
+  onUpdate: (value: T | null) => void;
   //   value?: T;
   //   onValueChange: (value: T) => void;
   //   placeholder?: string;
@@ -21,13 +26,13 @@ type CharacterSelectProps = {
   //   className?: string;
 };
 
-export function CharacterSelect({
+export function CharacterSelect<T extends string>({
   options,
   label,
   defaultValue,
   onUpdate,
-}: CharacterSelectProps) {
-  const [value, setValue] = useState<string | null>(defaultValue);
+}: CharacterSelectProps<T>) {
+  const [value, setValue] = useState<T | null>(defaultValue);
 
   return (
     <div className="text-sm">
@@ -36,7 +41,7 @@ export function CharacterSelect({
         items={options}
         defaultValue={defaultValue}
         value={value}
-        onValueChange={(nextValue: string | null) => {
+        onValueChange={(nextValue: T | null) => {
           setValue(nextValue);
           onUpdate(nextValue);
         }}

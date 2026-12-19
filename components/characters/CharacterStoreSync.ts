@@ -9,7 +9,7 @@ export default function CharacterStoreSync({
   characters,
   projectId,
 }: {
-  characters: Character[];
+  characters: Record<number, Character>;
   projectId: string;
 }) {
   const setCharacters = useManuscriptStore((state) => state.setCharacters);
@@ -20,7 +20,7 @@ export default function CharacterStoreSync({
       setCharacters(characters);
     }
     setProjectId(projectId);
-  }, [characters.setCharacters, projectId, setProjectId]);
+  }, [characters, setCharacters, projectId, setProjectId]);
 
   return null;
 }

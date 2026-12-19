@@ -7,7 +7,7 @@ import CharacterTextArea from "./CharacterTextArea";
 import { CharacterSelect } from "./CharacterSelect";
 import { genderOptions } from "@/lib/character-enums";
 
-import type { CharacterGroup, Gender } from "@/generated/schema/enums";
+import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
 
 type CharacterEnumFieldMap = {
   group: CharacterGroup;
@@ -52,7 +52,9 @@ export default function CharacterContent({
         options={genderOptions}
         label="Gender"
         defaultValue={character.gender}
-        onUpdate={(value) => enumUpdateHandler("gender", value)}
+        onUpdate={(value) => {
+          if (value !== null) enumUpdateHandler("gender", value);
+        }}
       />
       <CharacterInput
         label="Age"
