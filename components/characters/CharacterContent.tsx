@@ -36,7 +36,7 @@ export default function CharacterContent({
         [field]: value,
       } as Pick<CharacterEnumFieldMap, K>;
 
-      await updateCharacter(character.id, patch);
+      const updated = await updateCharacter(character.id, patch);
     });
   };
   return (
@@ -51,6 +51,7 @@ export default function CharacterContent({
       <CharacterSelect
         options={genderOptions}
         label="Gender"
+        defaultValue={character.gender}
         onUpdate={(value) => enumUpdateHandler("gender", value)}
       />
       <CharacterInput
