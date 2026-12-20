@@ -10,6 +10,7 @@ import type { Scene } from "@/types/manuscript";
 import "./TipTap.css";
 import { useManuscriptEditor } from "@/context/EditorContext";
 import { TextStyle, FontSize } from "@tiptap/extension-text-style";
+import useManuscriptStore from "@/store/manuscriptStore";
 
 const Tiptap = ({ scene }: { scene: Scene }) => {
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
@@ -17,12 +18,31 @@ const Tiptap = ({ scene }: { scene: Scene }) => {
   const latestTextRef = useRef(scene.text);
   const lastSavedRef = useRef(scene.text);
   const { setEditor, fontSize } = useManuscriptEditor();
+  const setManuscript = useManuscriptStore((state) => state.setManuscript);
+  const manuscript = useManuscriptStore((state) => state.manuscript);
   const prevSceneIdRef = useRef<string | number | null>(scene.id);
 
   const flushSave = async (html: string) => {
-    if (html === lastSavedRef.current) return;
+    if (!manuscript || html === lastSavedRef.current) return;
     setStatus("saving");
-    await saveSceneText(scene.id, html);
+    await saveSceneText(scene.id, html, manuscript.id);
+    setManuscript((prev) => {
+      if (!prev) return prev;
+      const target = prev.scenes[scene.id];
+      if (!target) return prev;
+
+      return {
+        ...prev,
+        scenes: {
+          ...prev.scenes,
+          [scene.id]: {
+            ...target,
+            text: html,
+          },
+        },
+      };
+    });
+
     lastSavedRef.current = html;
     setStatus("saved");
   };

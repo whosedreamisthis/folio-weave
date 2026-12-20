@@ -186,6 +186,7 @@ export default function SidebarManuscriptHead({
             const nodeKey = `${type}:${id}`;
             setEditingKey(nodeKey);
           }}
+          className="truncate"
         >
           {draftTitle}
         </p>
