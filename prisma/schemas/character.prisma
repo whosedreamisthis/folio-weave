@@ -33,7 +33,5 @@ model Character {
   background String @default("")
   internalConflicts String @default("")
   externalConflicts String @default("")
-
-  @@unique([projectId, name])
 }
 

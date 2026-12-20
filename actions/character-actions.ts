@@ -1,7 +1,7 @@
 // app/actions/characters.ts (or lib/character-actions.ts)
 "use server";
 
-import { updateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
 
@@ -33,4 +33,21 @@ export async function updateCharacter(
 
   updateTag(`characters-${updated.projectId}`);
   return updated;
+}
+
+export async function createCharacter(
+  projectId: string,
+
+  group: CharacterGroup,
+) {
+  const character = await prisma.character.create({
+    data: {
+      name: "New Character",
+      projectId,
+      group,
+    },
+  });
+  updateTag(`characters-${projectId}`);
+
+  return character;
 }

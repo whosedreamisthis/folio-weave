@@ -46,7 +46,6 @@ export default function CharacterContent({
   const applyCharacterUpdate = (patch: Partial<Character>) => {
     // Optimistic Zustand update so sidebar + inputs reflect it immediately
     updateCharacterInStore(currentCharacter.id, patch);
-    console.log("new name", patch);
 
     startTransition(async () => {
       const updated = await updateCharacter(currentCharacter.id, patch);

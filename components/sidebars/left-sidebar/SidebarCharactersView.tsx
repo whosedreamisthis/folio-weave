@@ -3,9 +3,10 @@ import { useCallback, useMemo, useState } from "react";
 import LeftSidebarTitle from "./LeftSidebarTitle";
 import { Character } from "@/types/character";
 import { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
-import { Users } from "lucide-react";
+import { Plus, Users } from "lucide-react";
 import useManuscriptStore from "@/store/manuscriptStore";
 import SidebarCharacter from "./SidebarCharacter";
+import SidebarCharacterTitle from "./SidebarCharacterTitle";
 
 export default function SidebarCharactersView({
   characters,
@@ -36,10 +37,7 @@ export default function SidebarCharactersView({
       />
       <div className="text-slate-900">
         <div className="flex flex-col ">
-          <div className="flex gap-2 mb-1">
-            <Users size={16} />
-            <span className="text-sm">Main Characters</span>
-          </div>
+          <SidebarCharacterTitle group={CharacterGroup.main} />
           <ul className="ml-6">
             {mainCharacters.map((character: Character) => (
               <SidebarCharacter
@@ -51,10 +49,8 @@ export default function SidebarCharactersView({
           </ul>
         </div>
         <div className="flex flex-col">
-          <div className="flex gap-2 mb-1">
-            <Users size={16} />
-            <span className="text-sm">Supporting Characters</span>
-          </div>
+          <SidebarCharacterTitle group={CharacterGroup.support} />
+
           <ul className="ml-6 flex flex-col">
             {supportingCharacters.map((character: Character) => (
               <SidebarCharacter
