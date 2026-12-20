@@ -88,7 +88,7 @@ export default function WorkspaceShell({
               ? "margin-left 300ms ease-in-out"
               : "transform 300ms ease-in-out",
           }}
-          className="absolute inset-y-0 left-0 z-40 h-full w-[300px] max-w-[85vw] bg-background shadow-lg overflow-hidden md:static md:inset-auto md:z-auto md:max-w-none md:h-full md:shrink-0 md:shadow-none"
+          className="absolute inset-y-0 left-0 z-40 h-full w-[250px] max-w-[85vw] bg-background shadow-lg overflow-hidden md:static md:inset-auto md:z-auto md:max-w-none md:h-full md:shrink-0 md:shadow-none"
         >
           {leftSidebar}
         </aside>

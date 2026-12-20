@@ -40,7 +40,7 @@ export default function CharacterContent({
     });
   };
   return (
-    <div className="my-3 mx-10 flex flex-col gap-4">
+    <div className="my-3 mx-10 flex flex-col gap-4 mb-20">
       <div className="flex flex-col sm:flex-row gap-4 items-start justify-start">
         <CharacterInput
           label="Name"
@@ -58,7 +58,8 @@ export default function CharacterContent({
           }}
         />
       </div>
-      <div className="flex flex-col sm:flex-row gap-5 justify-between">
+      <div className="grid grid-cols-[5rem_1fr_1fr] gap-4">
+        {/* <div className="min-w-0"> */}
         <CharacterInput
           label="Age"
           type="number"
@@ -69,6 +70,7 @@ export default function CharacterContent({
               updateCharacter(character.id, { age: parsed });
             }
           }}
+          className="max-w-20"
         />
         <CharacterInput
           label="Location"
@@ -85,6 +87,7 @@ export default function CharacterContent({
             if (value !== null) enumUpdateHandler("group", value);
           }}
         />
+        {/* </div> */}
       </div>
       <CharacterInput
         label="Role"

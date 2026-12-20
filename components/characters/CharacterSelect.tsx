@@ -46,7 +46,7 @@ export function CharacterSelect<T extends string>({
           onUpdate(nextValue);
         }}
       >
-        <SelectTrigger className="w-full min-w-40 max-w-full border-slate-900 p-4.5">
+        <SelectTrigger className="w-full min-w-35 max-w-full border-slate-900 p-4.5">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

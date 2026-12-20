@@ -26,7 +26,7 @@ async function LeftSidebarLoader({
   const { projectId } = await params;
 
   return (
-    <div className="flex flex-col h-dvh shrink-0 overflow-hidden custom-scroll">
+    <div className="flex flex-col h-dvh custom-scroll">
       <LeftSidebar projectId={projectId} />
     </div>
   );
@@ -52,7 +52,7 @@ export default function layout({
           </Suspense>
         }
       >
-        {children}
+        <div>{children}</div>
       </WorkspaceShell>
     </>
   );

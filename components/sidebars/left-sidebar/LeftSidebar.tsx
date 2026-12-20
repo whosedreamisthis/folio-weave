@@ -38,7 +38,7 @@ export default async function LeftSidebar({
     // "Utilities",
   ];
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto mb-20">
+    <div className="min-h-0 overflow-y-auto mb-20 w-full">
       <div className="w-[300px] bg-secondary/50 flex flex-col gap-3">
         <Searchbar />
         <ul className="flex flex-col m-5 gap-4">

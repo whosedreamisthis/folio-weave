@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <TooltipProvider>
           <EditorProvider>
-            <div className="flex-1">{children}</div>
+            <div className="flex-1 h-dvh custom-scroll">{children}</div>
           </EditorProvider>
         </TooltipProvider>
       </body>

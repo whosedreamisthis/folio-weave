@@ -5,12 +5,14 @@ interface CharacterInputProps {
   label: string;
   text: string;
   type?: "text" | "number";
+  className?: string;
   onUpdate: (text: string) => void;
 }
 export default function CharacterInput({
   label,
   text,
   type = "text",
+  className = "",
   onUpdate,
 }: CharacterInputProps) {
   const [input, setInput] = useState(text);
@@ -33,7 +35,7 @@ export default function CharacterInput({
             e.currentTarget.blur();
           }
         }}
-        className="border rounded-md p-2 border-slate-600"
+        className={`border rounded-md p-2 border-slate-600 ${className}`}
       />
     </div>
   );
