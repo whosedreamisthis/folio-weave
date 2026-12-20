@@ -9,6 +9,12 @@ interface AddInput {
   title?: string;
 }
 
+interface AddChapterInput extends AddInput {
+  partId?: number | null;
+  manuscriptId: number | undefined;
+  title?: string;
+}
+
 interface UpdateTitleInput {
   manuscriptId: number | undefined;
   title: string;
@@ -74,15 +80,23 @@ export const addPartAction = async ({
 };
 
 export const addChapterAction = async ({
+  partId = null,
   manuscriptId,
   title = "Untitled Chapter",
-}: AddInput) => {
+}: AddChapterInput) => {
   if (!manuscriptId) {
     return { ok: false as const, error: "Missing manuscriptId" };
   }
   try {
     const result = await prisma.$transaction(
       async (tx: Prisma.TransactionClient) => {
+        let part;
+        if (partId) {
+          part = await tx.part.findUnique({
+            where: { id: partId },
+            select: { id: true, chapterIds: true },
+          });
+        }
         const manuscript = await tx.manuscript.findUnique({
           where: { id: manuscriptId },
           select: { id: true, childrenIds: true },
@@ -103,20 +117,33 @@ export const addChapterAction = async ({
           throw new Error("Failed to add part");
         }
 
-        const chapterKey = `chapter:${chapter.id}`;
-        const updatedChildrenIds = manuscript.childrenIds.includes(chapterKey)
-          ? manuscript.childrenIds
-          : [...manuscript.childrenIds, chapterKey];
+        if (partId) {
+          const updatedChapterIds = part.chapterIds.includes(chapter.id)
+            ? part.chapterIds
+            : [...part.chapterIds, chapter.id];
 
-        const updatedManuscript = await tx.manuscript.update({
-          where: { id: manuscriptId },
-          data: {
-            childrenIds: updatedChildrenIds,
-          },
-        });
+          await tx.part.update({
+            where: { id: part.id },
+            data: {
+              chapterIds: updatedChapterIds,
+            },
+          });
+        } else {
+          const chapterKey = `chapter:${chapter.id}`;
+          const updatedChildrenIds = manuscript.childrenIds.includes(chapterKey)
+            ? manuscript.childrenIds
+            : [...manuscript.childrenIds, chapterKey];
+
+          await tx.manuscript.update({
+            where: { id: manuscriptId },
+            data: {
+              childrenIds: updatedChildrenIds,
+            },
+          });
+        }
         updateTag(`manuscript-${manuscript.id}`);
 
-        return { chapter, childrenIds: updatedManuscript.childrenIds };
+        return { chapter };
       },
     );
 

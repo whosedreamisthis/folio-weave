@@ -7,7 +7,11 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ManuscriptChildKey, Chapter } from "@/types/manuscript";
 
-export default function AddChapterDropdownMenuItem() {
+export default function AddChapterDropdownMenuItem({
+  partId = null,
+}: {
+  partId: number | null;
+}) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -20,6 +24,7 @@ export default function AddChapterDropdownMenuItem() {
     console.log("here");
     startTransition(async () => {
       const res = await addChapterAction({
+        partId,
         manuscriptId: manuscript?.id,
         title: "New Chapter",
       });

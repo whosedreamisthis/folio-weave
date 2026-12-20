@@ -9,6 +9,7 @@ import { useManuscriptEditor } from "@/context/EditorContext";
 import { Input } from "@/components/ui/input";
 import { updateTitleAction } from "@/actions/manuscript-actions";
 import { Chapter, Part, Scene } from "@/types/manuscript";
+import PartDropdownMenu from "@/components/manuscript/drop-down-menus/PartDropdownMenu";
 
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
@@ -132,65 +133,70 @@ export default function SidebarManuscriptHead({
     <div
       onClick={clickHandler}
       style={{ paddingLeft: `${level * 1.5}rem` }}
-      className={`flex gap-2 items-center text-sm my-2 cursor-pointer py-2 rounded-md
-        ${isActive ? "text-white bg-primary" : "text-black bg-secondary/50"}
-        `}
+      className={`w-full min-w-0 flex items-center justify-between text-sm cursor-pointer pr-2 rounded-md ${
+        isActive ? "text-white bg-primary" : "text-black bg-secondary/50"
+      }`}
     >
-      <div
-        onClick={(e) => {
-          if (isExpandable && onToggle) {
-            e.stopPropagation();
-            onToggle();
-          }
-        }}
-        onMouseEnter={() => {
-          setIsHovering(true);
-        }}
-        onMouseLeave={() => setIsHovering(false)}
-      >
-        {isExpandable && isHovering ? (
-          isExpanded ? (
-            <ChevronDown size={16} />
+      <div className="flex items-center gap-2 flex-1 min-w-0">
+        <div
+          className="shrink-0"
+          onClick={(e) => {
+            if (isExpandable && onToggle) {
+              e.stopPropagation();
+              onToggle();
+            }
+          }}
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          {isExpandable && isHovering ? (
+            isExpanded ? (
+              <ChevronDown size={16} />
+            ) : (
+              <ChevronRight size={16} />
+            )
           ) : (
-            <ChevronRight size={16} />
-          )
+            <Icon size={16} />
+          )}
+        </div>
+
+        {editingKey ? (
+          <input
+            ref={inputRef}
+            className="w-full min-w-0 flex-1 bg-white text-black px-1 rounded"
+            value={draftTitle}
+            onChange={(e) => setDraftTitle(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onBlur={updateTitleHandler}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                cancelEditing();
+                return;
+              }
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
+          />
         ) : (
-          <Icon size={16} />
+          <p
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              const nodeKey = `${type}:${id}`;
+              setEditingKey(nodeKey);
+            }}
+            className="truncate flex-1 min-w-0"
+          >
+            {title}
+          </p>
         )}
       </div>
-      {editingKey ? (
-        <input
-          ref={inputRef}
-          className="mr-2 bg-white text-black"
-          value={draftTitle}
-          onChange={(e) => setDraftTitle(e.target.value)}
-          // onClick={(e) => e.stopPropagation()}
-          onBlur={updateTitleHandler}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault();
-              cancelEditing();
-              return;
-            }
-            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              e.currentTarget.blur();
-            }
-          }}
-        />
-      ) : (
-        <p
-          onDoubleClick={(e) => {
-            e.stopPropagation();
-            // if (setActive) setActive();
-            const nodeKey = `${type}:${id}`;
-            setEditingKey(nodeKey);
-          }}
-          className="truncate"
-        >
-          {draftTitle}
-        </p>
-      )}
+
+      <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
+        <PartDropdownMenu partId={id} />
+      </div>
     </div>
   );
 }
