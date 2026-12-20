@@ -14,7 +14,7 @@ export default function SceneEditor({ sceneId }: { sceneId: number }) {
   const scene = manuscript.scenes[sceneId];
   return (
     <Suspense>
-      <h1 className="font-bold text-2xl mx-8 mt-3">{scene.title}</h1>
+      <h1 className="font-bold text-xl mx-8 mt-3">{scene.title}</h1>
 
       {isSearchPanelOpen && (
         <SearchPanel
