@@ -29,6 +29,10 @@ interface ManuscriptState {
   setCharacters: (c: CharactersUpdater) => void;
   expandedKeys: Set<string>;
   setExpandedKeys: (keys: ExpandedKeysUpdater) => void;
+  updateCharacterInStore: (
+    characterId: number,
+    patch: Partial<Character>,
+  ) => void;
 }
 
 const useManuscriptStore = create<ManuscriptState>()(
@@ -59,6 +63,17 @@ const useManuscriptStore = create<ManuscriptState>()(
           expandedKeys:
             typeof keys === "function" ? keys(state.expandedKeys) : keys,
         })),
+      updateCharacterInStore: (characterId, patch) =>
+        set((state) => {
+          const existing = state.characters[characterId];
+          if (!existing) return state;
+          return {
+            characters: {
+              ...state.characters,
+              [characterId]: { ...existing, ...patch },
+            },
+          };
+        }),
     }),
     {
       name: "manuscript-store",

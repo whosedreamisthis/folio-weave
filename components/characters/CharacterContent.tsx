@@ -9,6 +9,7 @@ import { genderOptions, characterGroupOptions } from "@/lib/character-enums";
 
 import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
 import GenerateNameButton from "./GenerateNameButton";
+import useManuscriptStore from "@/store/manuscriptStore";
 
 type CharacterEnumFieldMap = {
   group: CharacterGroup;
@@ -22,22 +23,32 @@ export default function CharacterContent({
   character: Character;
 }) {
   const [isPending, startTransition] = useTransition();
+  const updateCharacterInStore = useManuscriptStore(
+    (state) => state.updateCharacterInStore,
+  );
   const textUpdateHandler = (text: string, type: string) => {
-    startTransition(async () => {
-      await updateCharacter(character.id, { [type]: text });
-    });
+    applyCharacterUpdate({ [type]: text } as Partial<Character>);
   };
 
   const enumUpdateHandler = <K extends CharacterEnumField>(
     field: K,
     value: CharacterEnumFieldMap[K],
   ) => {
-    startTransition(async () => {
-      const patch: Pick<CharacterEnumFieldMap, K> = {
-        [field]: value,
-      } as Pick<CharacterEnumFieldMap, K>;
+    applyCharacterUpdate({ [field]: value } as Partial<Character>);
+  };
+  const generateNameHandler = (name: string) => {
+    applyCharacterUpdate({ name });
+  };
 
+  const applyCharacterUpdate = (patch: Partial<Character>) => {
+    // Optimistic Zustand update so sidebar + inputs reflect it immediately
+    updateCharacterInStore(character.id, patch);
+
+    startTransition(async () => {
       const updated = await updateCharacter(character.id, patch);
+      if (updated) {
+        updateCharacterInStore(character.id, updated);
+      }
     });
   };
   return (
@@ -45,6 +56,7 @@ export default function CharacterContent({
       <div className="px-4 pt-3 pb-20 flex flex-col gap-4">
         <div className="flex-1 min-w-[12rem] flex-col sm:flex-row flex gap-3">
           <CharacterInput
+            key={`${character.id}-${character.name}`}
             label="Name"
             text={character.name}
             onUpdate={(text) => {
@@ -59,7 +71,10 @@ export default function CharacterContent({
               if (value !== null) enumUpdateHandler("gender", value);
             }}
           />
-          <GenerateNameButton />
+          <GenerateNameButton
+            onGenerate={generateNameHandler}
+            gender={character.gender}
+          />
         </div>
         <div className="grid grid-cols-[5rem_1fr_1fr] gap-4">
           {/* <div className="min-w-0"> */}
