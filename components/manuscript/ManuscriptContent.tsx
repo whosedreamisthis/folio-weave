@@ -19,10 +19,5 @@ export default function ManuscriptContent({
   firstScene: Scene | null;
   projectId: string;
 }) {
-  // console.log("first scene", firstScene?.title);
-  // useEffect(() => {
-  //   setProjectId(projectId);
-  // }, [projectId]);
-  // return <SceneEditor sceneId={firstScene.id} />;
   return <div>manuscript content</div>;
 }

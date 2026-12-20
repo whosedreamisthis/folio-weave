@@ -48,9 +48,7 @@ export default function ProjectContent({
         Number(id),
         projectId,
       );
-      console.log("kind", kind, "id", id);
 
-      console.log("url", url);
       router.replace(url);
     }
   }, [firstScene, activeNode, setActiveNode, manuscript, projectId, router]);

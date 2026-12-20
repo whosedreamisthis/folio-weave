@@ -88,16 +88,19 @@ async function main() {
     ];
 
     for (const character of characters) {
-      await prisma.character.upsert({
+      const existing = await prisma.character.findFirst({
         where: {
-          projectId_name: {
-            projectId: character.projectId,
-            name: character.name,
-          },
+          projectId: character.projectId,
+          name: character.name,
         },
-        update: {},
-        create: character,
+        select: { id: true },
       });
+
+      if (!existing) {
+        await prisma.character.create({
+          data: character,
+        });
+      }
     }
 
     console.log(

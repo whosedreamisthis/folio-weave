@@ -14,7 +14,7 @@ const SidebarCharacterTitle = ({ group }: { group: CharacterGroup }) => {
   function createCharacterHandler() {
     startTransition(async () => {
       const newCharacter = await createCharacter(projectId, group);
-      console.log(newCharacter);
+
       setCharacters({ ...characters, [newCharacter.id]: newCharacter });
     });
   }
