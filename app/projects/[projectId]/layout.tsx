@@ -52,7 +52,9 @@ export default function layout({
           </Suspense>
         }
       >
-        <div>{children}</div>
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          {children}
+        </div>
       </WorkspaceShell>
     </>
   );

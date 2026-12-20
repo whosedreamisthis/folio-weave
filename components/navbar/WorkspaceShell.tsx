@@ -94,7 +94,9 @@ export default function WorkspaceShell({
         </aside>
 
         {/* Main Content */}
-        <div className="flex-1 min-w-0 h-full overflow-auto">{children}</div>
+        <div className="flex-1 min-w-0 h-full overflow-hidden flex flex-col">
+          {children}
+        </div>
 
         {/* Right Sidebar: same h-full height as desktop */}
         <aside
