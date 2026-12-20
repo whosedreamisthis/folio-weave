@@ -8,6 +8,7 @@ import { CharacterSelect } from "./CharacterSelect";
 import { genderOptions, characterGroupOptions } from "@/lib/character-enums";
 
 import type { CharacterGroup, Gender } from "@/lib/generated/prisma/enums";
+import GenerateNameButton from "./GenerateNameButton";
 
 type CharacterEnumFieldMap = {
   group: CharacterGroup;
@@ -41,8 +42,8 @@ export default function CharacterContent({
   };
   return (
     <div className="flex-1 h-full min-h-0 overflow-y-auto custom-scroll">
-      <div className="px-10 pt-3 pb-20 flex flex-col gap-4">
-        <div className="flex flex-col sm:flex-row gap-4 items-start justify-start">
+      <div className="px-4 pt-3 pb-20 flex flex-col gap-4">
+        <div className="flex-1 min-w-[12rem] flex-col sm:flex-row flex gap-3">
           <CharacterInput
             label="Name"
             text={character.name}
@@ -58,6 +59,7 @@ export default function CharacterContent({
               if (value !== null) enumUpdateHandler("gender", value);
             }}
           />
+          <GenerateNameButton />
         </div>
         <div className="grid grid-cols-[5rem_1fr_1fr] gap-4">
           {/* <div className="min-w-0"> */}
