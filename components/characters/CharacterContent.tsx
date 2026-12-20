@@ -26,6 +26,9 @@ export default function CharacterContent({
   const updateCharacterInStore = useManuscriptStore(
     (state) => state.updateCharacterInStore,
   );
+  const currentCharacter =
+    useManuscriptStore((state) => state.characters[character.id]) ?? character;
+
   const textUpdateHandler = (text: string, type: string) => {
     applyCharacterUpdate({ [type]: text } as Partial<Character>);
   };
@@ -42,12 +45,13 @@ export default function CharacterContent({
 
   const applyCharacterUpdate = (patch: Partial<Character>) => {
     // Optimistic Zustand update so sidebar + inputs reflect it immediately
-    updateCharacterInStore(character.id, patch);
+    updateCharacterInStore(currentCharacter.id, patch);
+    console.log("new name", patch);
 
     startTransition(async () => {
-      const updated = await updateCharacter(character.id, patch);
+      const updated = await updateCharacter(currentCharacter.id, patch);
       if (updated) {
-        updateCharacterInStore(character.id, updated);
+        updateCharacterInStore(currentCharacter.id, updated);
       }
     });
   };
@@ -56,9 +60,9 @@ export default function CharacterContent({
       <div className="px-4 pt-3 pb-20 flex flex-col gap-4">
         <div className="flex-1 min-w-[12rem] flex-col sm:flex-row flex gap-3">
           <CharacterInput
-            key={`${character.id}-${character.name}`}
+            key={`${currentCharacter.id}-${currentCharacter.name}`}
             label="Name"
-            text={character.name}
+            text={currentCharacter.name}
             onUpdate={(text) => {
               textUpdateHandler(text, "name");
             }}
@@ -81,11 +85,11 @@ export default function CharacterContent({
           <CharacterInput
             label="Age"
             type="number"
-            text={String(character.age ?? "")}
+            text={String(currentCharacter.age ?? "")}
             onUpdate={(val) => {
               const parsed = val.trim() === "" ? 0 : Number(val);
               if (!Number.isNaN(parsed)) {
-                updateCharacter(character.id, { age: parsed });
+                applyCharacterUpdate({ age: parsed });
               }
             }}
             className="max-w-20"
