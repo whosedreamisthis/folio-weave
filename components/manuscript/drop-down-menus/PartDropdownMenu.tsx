@@ -23,7 +23,6 @@ export default function PartDropdownMenu({ partId }: { partId: number }) {
         <DropdownMenuTrigger
           render={
             <Button
-              onClick={() => setIsOpen(true)}
               variant="ghost"
               className={`${!isOpen ? "invisible group-hover:visible" : "visible"}`}
             >

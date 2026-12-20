@@ -8,9 +8,9 @@ import { useRouter } from "next/navigation";
 import { ManuscriptChildKey, Chapter } from "@/types/manuscript";
 
 export default function AddChapterDropdownMenuItem({
-  partId = null,
+  partId,
 }: {
-  partId: number | null;
+  partId?: number;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();

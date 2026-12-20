@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { updateTitleAction } from "@/actions/manuscript-actions";
 import { Chapter, Part, Scene } from "@/types/manuscript";
 import PartDropdownMenu from "@/components/manuscript/drop-down-menus/PartDropdownMenu";
+import ChapterDropdownMenu from "@/components/manuscript/drop-down-menus/ChapterDropdownMenu";
+import SceneDropdownMenu from "@/components/manuscript/drop-down-menus/SceneDropdownMenu";
 
 interface SidebarManuscriptHeadProps {
   icon: LucideIcon;
@@ -195,7 +197,9 @@ export default function SidebarManuscriptHead({
       </div>
 
       <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
-        <PartDropdownMenu partId={id} />
+        {type === "part" && <PartDropdownMenu partId={id} />}
+        {type === "chapter" && <ChapterDropdownMenu />}
+        {type === "scene" && <SceneDropdownMenu />}
       </div>
     </div>
   );

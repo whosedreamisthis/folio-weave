@@ -24,7 +24,6 @@ export default function ManuscriptDropdownMenu() {
         <DropdownMenuTrigger
           render={
             <Button
-              onClick={() => setIsOpen(true)}
               variant="ghost"
               className={`${!isOpen ? "invisible group-hover:visible" : "visible"}`}
             >
