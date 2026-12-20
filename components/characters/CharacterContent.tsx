@@ -40,118 +40,120 @@ export default function CharacterContent({
     });
   };
   return (
-    <div className="my-3 mx-10 flex flex-col gap-4 mb-20">
-      <div className="flex flex-col sm:flex-row gap-4 items-start justify-start">
+    <div className="flex-1 h-full min-h-0 overflow-y-auto custom-scroll">
+      <div className="px-10 pt-3 pb-20 flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row gap-4 items-start justify-start">
+          <CharacterInput
+            label="Name"
+            text={character.name}
+            onUpdate={(text) => {
+              textUpdateHandler(text, "name");
+            }}
+          />
+          <CharacterSelect
+            options={genderOptions}
+            label="Gender"
+            defaultValue={character.gender}
+            onUpdate={(value) => {
+              if (value !== null) enumUpdateHandler("gender", value);
+            }}
+          />
+        </div>
+        <div className="grid grid-cols-[5rem_1fr_1fr] gap-4">
+          {/* <div className="min-w-0"> */}
+          <CharacterInput
+            label="Age"
+            type="number"
+            text={String(character.age ?? "")}
+            onUpdate={(val) => {
+              const parsed = val.trim() === "" ? 0 : Number(val);
+              if (!Number.isNaN(parsed)) {
+                updateCharacter(character.id, { age: parsed });
+              }
+            }}
+            className="max-w-20"
+          />
+          <CharacterInput
+            label="Location"
+            text={character.location}
+            onUpdate={(text) => {
+              textUpdateHandler(text, "location");
+            }}
+          />
+          <CharacterSelect
+            options={characterGroupOptions}
+            label="Group"
+            defaultValue={character.group}
+            onUpdate={(value) => {
+              if (value !== null) enumUpdateHandler("group", value);
+            }}
+          />
+          {/* </div> */}
+        </div>
         <CharacterInput
-          label="Name"
-          text={character.name}
+          label="Role"
+          text={character.role}
           onUpdate={(text) => {
-            textUpdateHandler(text, "name");
+            textUpdateHandler(text, "role");
           }}
         />
-        <CharacterSelect
-          options={genderOptions}
-          label="Gender"
-          defaultValue={character.gender}
-          onUpdate={(value) => {
-            if (value !== null) enumUpdateHandler("gender", value);
+        <CharacterInput
+          label="Occupation"
+          text={character.occupation}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "occupation");
+          }}
+        />
+        <CharacterTextArea
+          label="Goal"
+          text={character.goal}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "goal");
+          }}
+        />
+        <CharacterTextArea
+          label="Appearance"
+          text={character.appearance}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "appearance");
+          }}
+        />
+        <CharacterTextArea
+          label="Personality"
+          text={character.personality}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "personality");
+          }}
+        />
+        <CharacterTextArea
+          label="Habits"
+          text={character.habits}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "habits");
+          }}
+        />
+        <CharacterTextArea
+          label="Background"
+          text={character.background}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "background");
+          }}
+        />
+        <CharacterTextArea
+          label="Internal conflicts"
+          text={character.internalConflicts}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "internalConflicts");
+          }}
+        />
+        <CharacterTextArea
+          label="External conflicts"
+          text={character.externalConflicts}
+          onUpdate={(text) => {
+            textUpdateHandler(text, "externalConflicts");
           }}
         />
       </div>
-      <div className="grid grid-cols-[5rem_1fr_1fr] gap-4">
-        {/* <div className="min-w-0"> */}
-        <CharacterInput
-          label="Age"
-          type="number"
-          text={String(character.age ?? "")}
-          onUpdate={(val) => {
-            const parsed = val.trim() === "" ? 0 : Number(val);
-            if (!Number.isNaN(parsed)) {
-              updateCharacter(character.id, { age: parsed });
-            }
-          }}
-          className="max-w-20"
-        />
-        <CharacterInput
-          label="Location"
-          text={character.location}
-          onUpdate={(text) => {
-            textUpdateHandler(text, "location");
-          }}
-        />
-        <CharacterSelect
-          options={characterGroupOptions}
-          label="Group"
-          defaultValue={character.group}
-          onUpdate={(value) => {
-            if (value !== null) enumUpdateHandler("group", value);
-          }}
-        />
-        {/* </div> */}
-      </div>
-      <CharacterInput
-        label="Role"
-        text={character.role}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "role");
-        }}
-      />
-      <CharacterInput
-        label="Occupation"
-        text={character.occupation}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "occupation");
-        }}
-      />
-      <CharacterTextArea
-        label="Goal"
-        text={character.goal}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "goal");
-        }}
-      />
-      <CharacterTextArea
-        label="Appearance"
-        text={character.appearance}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "appearance");
-        }}
-      />
-      <CharacterTextArea
-        label="Personality"
-        text={character.personality}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "personality");
-        }}
-      />
-      <CharacterTextArea
-        label="Habits"
-        text={character.habits}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "habits");
-        }}
-      />
-      <CharacterTextArea
-        label="Background"
-        text={character.background}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "background");
-        }}
-      />
-      <CharacterTextArea
-        label="Internal conflicts"
-        text={character.internalConflicts}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "internalConflicts");
-        }}
-      />
-      <CharacterTextArea
-        label="External conflicts"
-        text={character.externalConflicts}
-        onUpdate={(text) => {
-          textUpdateHandler(text, "externalConflicts");
-        }}
-      />
     </div>
   );
 }

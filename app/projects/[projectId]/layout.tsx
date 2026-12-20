@@ -26,7 +26,7 @@ async function LeftSidebarLoader({
   const { projectId } = await params;
 
   return (
-    <div className="flex flex-col h-dvh custom-scroll">
+    <div className="flex flex-col h-dvh custom-scroll shrink-0 overflow-hidden">
       <LeftSidebar projectId={projectId} />
     </div>
   );
