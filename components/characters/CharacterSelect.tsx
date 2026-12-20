@@ -49,7 +49,7 @@ export function CharacterSelect<T extends string>({
         <SelectTrigger className="w-full min-w-25 max-w-full border-slate-900 p-4.5">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent alignItemWithTrigger={false}>
           <SelectGroup>
             {options.map((item) => (
               <SelectItem key={item.value} value={item.value}>
