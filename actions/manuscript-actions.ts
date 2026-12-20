@@ -11,8 +11,10 @@ interface AddInput {
 
 interface AddChapterInput extends AddInput {
   partId?: number | null;
-  manuscriptId: number | undefined;
-  title?: string;
+}
+
+interface AddSceneInput extends AddInput {
+  chapterId: number;
 }
 
 interface UpdateTitleInput {
@@ -151,6 +153,77 @@ export const addChapterAction = async ({
       ok: true,
       chapter: result.chapter,
       childrenIds: result.childrenIds,
+    };
+  } catch (error) {
+    console.error("Failed to add chapter:", error);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to add chapter",
+    };
+  }
+};
+
+export const addSceneAction = async ({
+  chapterId,
+  manuscriptId,
+  title = "Untitled Scene",
+}: AddSceneInput) => {
+  console.log("HERE 1");
+  if (!manuscriptId) {
+    return { ok: false as const, error: "Missing manuscriptId" };
+  }
+  if (!chapterId) {
+    return { ok: false as const, error: "Missing chapterId" };
+  }
+  try {
+    const result = await prisma.$transaction(
+      async (tx: Prisma.TransactionClient) => {
+        const chapter = await tx.chapter.findUnique({
+          where: { id: chapterId },
+          select: { id: true, sceneIds: true },
+        });
+        console.log("found chapter", chapter);
+
+        const manuscript = await tx.manuscript.findUnique({
+          where: { id: manuscriptId },
+          select: { id: true, childrenIds: true },
+        });
+
+        if (!manuscript) {
+          throw new Error("Manuscript not found");
+        }
+
+        const scene = await tx.scene.create({
+          data: {
+            title,
+            manuscriptId,
+          },
+        });
+
+        if (!scene) {
+          throw new Error("Failed to add scene");
+        }
+        const updatedSceneIds = chapter?.sceneIds.includes(scene.id)
+          ? chapter.sceneIds
+          : [...chapter.sceneIds, scene.id];
+
+        await tx.chapter.update({
+          where: { id: chapter.id },
+          data: {
+            sceneIds: updatedSceneIds,
+          },
+        });
+
+        updateTag(`manuscript-${manuscript.id}`);
+
+        return { scene, updatedSceneIds };
+      },
+    );
+
+    return {
+      ok: true,
+      scene: result.scene,
+      sceneIds: result.sceneIds,
     };
   } catch (error) {
     console.error("Failed to add chapter:", error);

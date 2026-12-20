@@ -15,7 +15,7 @@ import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
 
-export default function SceneDropdownMenu({ partId }: { partId: number }) {
+export default function SceneDropdownMenu({ sceneId }: { sceneId: number }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="group shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -32,8 +32,6 @@ export default function SceneDropdownMenu({ partId }: { partId: number }) {
         />
         <DropdownMenuContent className="w-40">
           <DropdownMenuGroup>
-            <AddChapterDropdownMenuItem partId={partId} />
-
             <DropdownMenuItem>
               <div className="flex gap-1 justify-start items-center">
                 <Download />

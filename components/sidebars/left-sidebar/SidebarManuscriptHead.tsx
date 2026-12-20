@@ -198,8 +198,8 @@ export default function SidebarManuscriptHead({
 
       <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
         {type === "part" && <PartDropdownMenu partId={id} />}
-        {type === "chapter" && <ChapterDropdownMenu />}
-        {type === "scene" && <SceneDropdownMenu />}
+        {type === "chapter" && <ChapterDropdownMenu chapterId={id} />}
+        {type === "scene" && <SceneDropdownMenu sceneId={id} />}
       </div>
     </div>
   );

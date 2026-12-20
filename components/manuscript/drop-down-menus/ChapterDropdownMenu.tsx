@@ -14,8 +14,13 @@ import React, { useState } from "react";
 import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
+import AddSceneDropdownMenuItem from "./AddSceneDropdownMenuItem";
 
-export default function ChapterDropdownMenu({ partId }: { partId: number }) {
+export default function ChapterDropdownMenu({
+  chapterId,
+}: {
+  chapterId: number;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="group shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -32,7 +37,7 @@ export default function ChapterDropdownMenu({ partId }: { partId: number }) {
         />
         <DropdownMenuContent className="w-40">
           <DropdownMenuGroup>
-            <AddChapterDropdownMenuItem partId={partId} />
+            <AddSceneDropdownMenuItem chapterId={chapterId} />
 
             <DropdownMenuItem>
               <div className="flex gap-1 justify-start items-center">

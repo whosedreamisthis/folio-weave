@@ -21,7 +21,6 @@ export default function AddChapterDropdownMenuItem({
   const setScrollToKey = useManuscriptStore((state) => state.setScrollToKey);
 
   function addChapterHandler() {
-    console.log("here");
     startTransition(async () => {
       const res = await addChapterAction({
         partId,
