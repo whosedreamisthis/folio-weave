@@ -80,15 +80,27 @@ export default function WorkspaceShell({
         />
 
         {/* Left Sidebar: same h-full height as desktop */}
+        {/* Desktop left sidebar */}
         <aside
           style={{
-            marginLeft: isMdUp ? (isLeftSidebarOpen ? "0px" : "-300px") : "0px",
-            transform: isMdUp ? "translateX(0px)" : leftMobileTransform,
-            transition: isMdUp
-              ? "margin-left 300ms ease-in-out"
-              : "transform 300ms ease-in-out",
+            width: isLeftSidebarOpen ? 250 : 0,
+            transition: "width 300ms ease-in-out",
           }}
-          className="absolute inset-y-0 left-0 z-40 h-full w-[250px] max-w-[85vw] bg-background shadow-lg overflow-hidden md:static md:inset-auto md:z-auto md:max-w-none md:h-full md:shrink-0 md:shadow-none"
+          className="hidden md:block h-full shrink-0 overflow-hidden bg-background"
+        >
+          <div className="w-[250px] h-full">{leftSidebar}</div>
+        </aside>
+
+        {/* Mobile left sidebar */}
+        {/* Mobile left sidebar */}
+        <aside
+          style={{
+            transform: isLeftSidebarOpen
+              ? "translateX(0)"
+              : "translateX(-100%)",
+            transition: "transform 300ms ease-in-out",
+          }}
+          className="md:hidden absolute inset-y-0 left-0 z-40 h-full w-[250px] max-w-[85vw] bg-background shadow-lg overflow-hidden"
         >
           {leftSidebar}
         </aside>
