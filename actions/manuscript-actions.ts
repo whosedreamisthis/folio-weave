@@ -4,7 +4,7 @@ import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { revalidatePath, updateTag } from "next/cache";
 
-interface AddPartInput {
+interface AddInput {
   manuscriptId: number | undefined;
   title?: string;
 }
@@ -19,7 +19,7 @@ interface UpdateTitleInput {
 export const addPartAction = async ({
   manuscriptId,
   title = "Untitled Part",
-}: AddPartInput) => {
+}: AddInput) => {
   if (!manuscriptId) {
     return { ok: false as const, error: "Missing manuscriptId" };
   }
@@ -69,6 +69,67 @@ export const addPartAction = async ({
     return {
       ok: false,
       error: error instanceof Error ? error.message : "Failed to add part",
+    };
+  }
+};
+
+export const addChapterAction = async ({
+  manuscriptId,
+  title = "Untitled Chapter",
+}: AddInput) => {
+  if (!manuscriptId) {
+    return { ok: false as const, error: "Missing manuscriptId" };
+  }
+  try {
+    const result = await prisma.$transaction(
+      async (tx: Prisma.TransactionClient) => {
+        const manuscript = await tx.manuscript.findUnique({
+          where: { id: manuscriptId },
+          select: { id: true, childrenIds: true },
+        });
+
+        if (!manuscript) {
+          throw new Error("Manuscript not found");
+        }
+
+        const chapter = await tx.chapter.create({
+          data: {
+            title,
+            manuscriptId,
+          },
+        });
+
+        if (!chapter) {
+          throw new Error("Failed to add part");
+        }
+
+        const chapterKey = `chapter:${chapter.id}`;
+        const updatedChildrenIds = manuscript.childrenIds.includes(chapterKey)
+          ? manuscript.childrenIds
+          : [...manuscript.childrenIds, chapterKey];
+
+        const updatedManuscript = await tx.manuscript.update({
+          where: { id: manuscriptId },
+          data: {
+            childrenIds: updatedChildrenIds,
+          },
+        });
+        updateTag(`manuscript-${manuscript.id}`);
+
+        return { chapter, childrenIds: updatedManuscript.childrenIds };
+      },
+    );
+
+    return {
+      ok: true,
+      chapter: result.chapter,
+      childrenIds: result.childrenIds,
+    };
+  } catch (error) {
+    console.error("Failed to add chapter:", error);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to add chapter",
     };
   }
 };

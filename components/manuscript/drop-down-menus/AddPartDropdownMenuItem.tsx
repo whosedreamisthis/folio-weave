@@ -20,7 +20,7 @@ export default function AddPartDropdownMenuItem() {
     startTransition(async () => {
       const res = await addPartAction({
         manuscriptId: manuscript?.id,
-        title: "New Part 4",
+        title: "New Part",
       });
 
       if (!res.ok) {

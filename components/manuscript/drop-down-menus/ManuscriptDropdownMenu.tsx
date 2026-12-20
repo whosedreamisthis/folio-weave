@@ -14,6 +14,7 @@ import React, { useState } from "react";
 import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddPartDropdownMenuItem from "./AddPartDropdownMenuItem";
+import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
 
 export default function ManuscriptDropdownMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,12 +35,8 @@ export default function ManuscriptDropdownMenu() {
         <DropdownMenuContent className="w-40">
           <DropdownMenuGroup>
             <AddPartDropdownMenuItem />
-            <DropdownMenuItem>
-              <div className="flex gap-1 justify-start items-center">
-                <Plus />
-                <p>Add chapter</p>
-              </div>
-            </DropdownMenuItem>
+            <AddChapterDropdownMenuItem />
+
             <DropdownMenuItem>
               <div className="flex gap-1 justify-start items-center">
                 <Download />
