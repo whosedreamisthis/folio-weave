@@ -46,7 +46,7 @@ export default function ManuscriptDropdownMenu({
                 className="flex gap-1 justify-start items-center cursor-pointer"
                 onClick={(e) => {
                   e.preventDefault();
-                  exportToPdf("scene", manuscriptId, "manuscript-export");
+                  exportToPdf("manuscript", manuscriptId, "manuscript-export");
                   setIsOpen(false);
                 }}
               >

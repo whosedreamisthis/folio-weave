@@ -40,7 +40,7 @@ export default function PartDropdownMenu({ partId }: { partId: number }) {
                 className="flex gap-1 justify-start items-center cursor-pointer"
                 onClick={(e) => {
                   e.preventDefault();
-                  exportToPdf("scene", partId, "part-export");
+                  exportToPdf("part", partId, "part-export");
                   setIsOpen(false);
                 }}
               >
