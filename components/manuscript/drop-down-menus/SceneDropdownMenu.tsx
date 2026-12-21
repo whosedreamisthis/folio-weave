@@ -14,6 +14,7 @@ import React, { useState } from "react";
 import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
+import { exportToPdf } from "@/lib/export-pdf";
 
 export default function SceneDropdownMenu({ sceneId }: { sceneId: number }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,10 +34,17 @@ export default function SceneDropdownMenu({ sceneId }: { sceneId: number }) {
         <DropdownMenuContent className="w-40">
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <div className="flex gap-1 justify-start items-center">
+              <button
+                className="flex gap-1 justify-start items-center cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  exportToPdf("scene", sceneId, "scene-export");
+                  setIsOpen(false);
+                }}
+              >
                 <Download />
                 <p>Export as PDF</p>
-              </div>
+              </button>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </DropdownMenuGroup>

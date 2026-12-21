@@ -15,6 +15,7 @@ import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
 import AddSceneDropdownMenuItem from "./AddSceneDropdownMenuItem";
+import { exportToPdf } from "@/lib/export-pdf";
 
 export default function ChapterDropdownMenu({
   chapterId,
@@ -40,10 +41,17 @@ export default function ChapterDropdownMenu({
             <AddSceneDropdownMenuItem chapterId={chapterId} />
 
             <DropdownMenuItem>
-              <div className="flex gap-1 justify-start items-center">
+              <button
+                className="flex gap-1 justify-start items-center cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  exportToPdf("chapter", chapterId, "chapter-export");
+                  setIsOpen(false);
+                }}
+              >
                 <Download />
                 <p>Export as PDF</p>
-              </div>
+              </button>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </DropdownMenuGroup>

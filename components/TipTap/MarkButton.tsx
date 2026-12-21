@@ -1,11 +1,10 @@
-import { useMark } from "@/components/tiptap-ui/mark-button";
-import { parseShortcutKeys } from "@/lib/tiptap-utils";
-import { Badge } from "@/components/tiptap-ui-primitive/badge";
-import { Editor } from "@tiptap/react";
-import { LetterB, Italic } from "lucide-react";
+"use client";
+import type { ButtonHTMLAttributes } from "react";
+import { Editor, useEditorState } from "@tiptap/react";
+import { Bold, Italic } from "lucide-react";
 
 interface MarkButtonProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  ButtonHTMLAttributes<HTMLButtonElement>,
   "type"
 > {
   editor: Editor | null;
@@ -15,43 +14,62 @@ interface MarkButtonProps extends Omit<
 export default function MarkButton({
   editor,
   type,
+  className,
+  onClick,
+  onMouseDown,
   ...props
 }: MarkButtonProps) {
-  const {
-    isVisible,
-    isActive,
-    canToggle,
-    handleMark,
-    label,
-    shortcutKeys,
-    Icon,
-  } = useMark({
-    editor: editor,
-    type: type,
-    // hideWhenUnavailable: true,
-    onToggled: () => console.log("Mark toggled!"),
-  });
+  const { isActive, canToggle } = useEditorState({
+    editor,
+    selector: ({ editor: ed }) => {
+      if (!ed) return { isActive: false, canToggle: false };
+      return {
+        isActive: ed.isActive(type),
+        canToggle:
+          type === "bold"
+            ? ed.can().chain().focus().toggleBold().run()
+            : ed.can().chain().focus().toggleItalic().run(),
+      };
+    },
+  }) ?? { isActive: false, canToggle: false };
 
-  if (!isVisible) return null;
+  if (!editor) return null;
+
+  const handleToggle = () => {
+    const chain = editor.chain().focus();
+    if (type === "bold") {
+      chain.toggleBold().run();
+    } else {
+      chain.toggleItalic().run();
+    }
+  };
 
   return (
     <button
-      onClick={handleMark}
       {...props}
-      // disabled={!canToggle}
-      // aria-label={label}
-      // aria-pressed={isActive}
+      type="button"
+      disabled={!canToggle}
+      aria-label={type}
+      aria-pressed={isActive}
+      className={className}
+      onMouseDown={(e) => {
+        e.preventDefault();
+        onMouseDown?.(e);
+      }}
+      onClick={(e) => {
+        handleToggle();
+        onClick?.(e);
+      }}
     >
-      {type === "bold" && (
-        <LetterB
+      {type === "bold" ? (
+        <Bold
           size={20}
-          className={`${isActive ? "text-black" : "text-slate-400"}`}
+          className={isActive ? "text-black" : "text-slate-400"}
         />
-      )}
-      {type === "italic" && (
+      ) : (
         <Italic
           size={20}
-          className={`${isActive ? "text-black" : "text-slate-400"}`}
+          className={isActive ? "text-black" : "text-slate-400"}
         />
       )}
     </button>

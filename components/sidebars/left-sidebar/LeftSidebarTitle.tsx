@@ -1,5 +1,6 @@
 "use client";
 import ManuscriptDropdownMenu from "@/components/manuscript/drop-down-menus/ManuscriptDropdownMenu";
+import useManuscriptStore from "@/store/manuscriptStore";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
@@ -13,6 +14,7 @@ export default function LeftSidebarTitle({
   isExpanded,
   setIsExpanded,
 }: LeftSidebarTitleProps) {
+  const manuscript = useManuscriptStore((state) => state.manuscript);
   return (
     <div
       className="flex items-center justify-between gap-3 cursor-pointer"
@@ -23,7 +25,7 @@ export default function LeftSidebarTitle({
         <h2 className="font-semibold">{title}</h2>
       </div>
 
-      <ManuscriptDropdownMenu />
+      {manuscript && <ManuscriptDropdownMenu manuscriptId={manuscript.id} />}
     </div>
   );
 }

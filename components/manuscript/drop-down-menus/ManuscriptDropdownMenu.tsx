@@ -15,8 +15,13 @@ import CollapseAllDropdownMenuItem from "./CollapseAllDropdownMenuItem";
 import ExpandAllDropdownMenuItem from "./ExpandAllDropdownMenuItem";
 import AddPartDropdownMenuItem from "./AddPartDropdownMenuItem";
 import AddChapterDropdownMenuItem from "./AddChapterDropdownMenuItem";
+import { exportToPdf } from "@/lib/export-pdf";
 
-export default function ManuscriptDropdownMenu() {
+export default function ManuscriptDropdownMenu({
+  manuscriptId,
+}: {
+  manuscriptId: number;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="group shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -37,10 +42,17 @@ export default function ManuscriptDropdownMenu() {
             <AddChapterDropdownMenuItem />
 
             <DropdownMenuItem>
-              <div className="flex gap-1 justify-start items-center">
+              <button
+                className="flex gap-1 justify-start items-center cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  exportToPdf("scene", manuscriptId, "manuscript-export");
+                  setIsOpen(false);
+                }}
+              >
                 <Download />
                 <p>Export as PDF</p>
-              </div>
+              </button>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <ExpandAllDropdownMenuItem />

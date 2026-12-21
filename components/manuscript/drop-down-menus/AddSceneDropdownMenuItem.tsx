@@ -12,7 +12,6 @@ export default function AddSceneDropdownMenuItem({
 }: {
   chapterId: number;
 }) {
-  console.log("HERE 4", chapterId);
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
